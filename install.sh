@@ -5,16 +5,57 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AUR_HELPER="paru"
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d_%H%M%S)"
 
-echo "==> 1. Enabling multilib & updating system..."
+LINUXDRIVE_UUID="2be94340-fe0c-464c-9afc-fde6ddc300cc"
+GAMEDRIVE_UUID="3f996c97-b699-4208-b9fc-1a64bc65b478"
+
+add_fstab_entry() {
+    local match="$1"
+    local line="$2"
+    if ! grep -qF "$match" /etc/fstab; then
+        echo "$line" | sudo tee -a /etc/fstab >/dev/null
+    fi
+}
+
+echo "==> 1. Configuring secondary drives & storage bind-mounts..."
+sudo mkdir -p /mnt/LINUXDRIVE /mnt/GAMEDRIVE /var/lib/flatpak
+mkdir -p "$HOME/Documents"
+
+add_fstab_entry "UUID=$LINUXDRIVE_UUID" "UUID=$LINUXDRIVE_UUID  /mnt/LINUXDRIVE  ext4  defaults,nofail  0  2"
+add_fstab_entry "UUID=$GAMEDRIVE_UUID"  "UUID=$GAMEDRIVE_UUID   /mnt/GAMEDRIVE   ext4  defaults,nofail  0  2"
+
+sudo mount -a
+sudo systemctl daemon-reload
+
+if mountpoint -q /mnt/GAMEDRIVE; then
+    sudo mkdir -p /mnt/GAMEDRIVE/storage/flatpak /mnt/GAMEDRIVE/storage/docs
+    sudo chown -R "$USER":"$(id -gn)" /mnt/GAMEDRIVE/storage/docs
+
+    # Move any existing local ~/Documents files onto GAMEDRIVE before bind-mounting
+    if ! mountpoint -q "$HOME/Documents" && [[ -d "$HOME/Documents" && ! -L "$HOME/Documents" ]]; then
+        cp -rn "$HOME/Documents/." /mnt/GAMEDRIVE/storage/docs/ 2>/dev/null || true
+        rm -rf "$HOME/Documents"
+        mkdir -p "$HOME/Documents"
+    fi
+
+    add_fstab_entry "/mnt/GAMEDRIVE/storage/flatpak" "/mnt/GAMEDRIVE/storage/flatpak  /var/lib/flatpak   none  bind,nofail,x-systemd.requires-mounts-for=/mnt/GAMEDRIVE  0  0"
+    add_fstab_entry "/mnt/GAMEDRIVE/storage/docs"    "/mnt/GAMEDRIVE/storage/docs     $HOME/Documents    none  bind,nofail,x-systemd.requires-mounts-for=/mnt/GAMEDRIVE  0  0"
+
+    sudo mount -a
+    sudo systemctl daemon-reload
+else
+    echo "    Warning: /mnt/GAMEDRIVE not mounted; skipping storage bind-mounts."
+fi
+
+echo "==> 2. Enabling multilib & updating system..."
 sudo sed -i '/^#\[multilib\]/,/^#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
 sudo pacman -Syu --needed --noconfirm base-devel git stow
 
-echo "==> 2. Installing official packages from pkglist.txt..."
+echo "==> 3. Installing official packages from pkglist.txt..."
 if [[ -s "$REPO_DIR/pkglist.txt" ]]; then
     grep -vE '^\s*(#|$)' "$REPO_DIR/pkglist.txt" | sudo pacman -S --needed --noconfirm -
 fi
 
-echo "==> 3. Bootstrapping AUR helper ($AUR_HELPER)..."
+echo "==> 4. Bootstrapping AUR helper ($AUR_HELPER)..."
 if ! command -v "$AUR_HELPER" >/dev/null 2>&1; then
     tmpdir=$(mktemp -d)
     git clone "https://archlinux.org{AUR_HELPER}-bin.git" "$tmpdir/$AUR_HELPER"
@@ -22,18 +63,18 @@ if ! command -v "$AUR_HELPER" >/dev/null 2>&1; then
     rm -rf "$tmpdir"
 fi
 
-echo "==> 4. Installing AUR packages from aurlist.txt..."
+echo "==> 5. Installing AUR packages from aurlist.txt..."
 if [[ -s "$REPO_DIR/aurlist.txt" ]]; then
     grep -vE '^\s*(#|$)' "$REPO_DIR/aurlist.txt" | "$AUR_HELPER" -S --needed --noconfirm -
 fi
 
-echo "==> 5. Installing Flatpaks from flatpak.txt..."
+echo "==> 6. Installing Flatpaks from flatpak.txt (stored on GAMEDRIVE)..."
 if [[ -s "$REPO_DIR/flatpak.txt" ]] && command -v flatpak >/dev/null 2>&1; then
     sudo flatpak remote-add --if-not-exists flathub https://flathub.org
     grep -vE '^\s*(#|$)' "$REPO_DIR/flatpak.txt" | xargs -r flatpak install -y flathub
 fi
 
-echo "==> 6. Backing up conflicting files & stowing dotfiles into $HOME..."
+echo "==> 7. Backing up conflicting files & stowing dotfiles into $HOME..."
 mkdir -p "$HOME/.config" "$HOME/.local/bin"
 if [[ -d "$REPO_DIR/stow" ]]; then
     cd "$REPO_DIR/stow"
@@ -41,7 +82,6 @@ if [[ -d "$REPO_DIR/stow" ]]; then
         pkg="${pkg%/}"
         [[ -d "$pkg" ]] || continue
 
-        # Move any existing real files (e.g. Ryoku defaults) that would block stow symlinks
         while IFS= read -r -d '' src_file; do
             rel_path="${src_file#"$pkg"/}"
             dest_file="$HOME/$rel_path"
@@ -56,12 +96,12 @@ if [[ -d "$REPO_DIR/stow" ]]; then
     done
 fi
 
-echo "==> 7. Installing system configs (/etc)..."
+echo "==> 8. Installing system configs (/etc)..."
 if [[ -d "$REPO_DIR/system/etc" ]]; then
     sudo cp -rn "$REPO_DIR/system/etc/." /etc/
 fi
 
-echo "==> 8. Enabling essential systemd services..."
+echo "==> 9. Enabling essential systemd services..."
 SERVICES=(
     NetworkManager.service
     bluetooth.service
