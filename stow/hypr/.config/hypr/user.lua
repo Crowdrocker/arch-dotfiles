@@ -200,7 +200,7 @@ for _, w in ipairs(ws_pins) do
 
                     -- Standalone QuickShell Game Launcher (strip Ryoku's QML_IMPORT_PATH)
                     hl.bind(mod .. " + ALT + G", hl.dsp.exec_cmd(
-                        "env -u QML_IMPORT_PATH -u QML2_IMPORT_PATH /run/current-system/sw/bin/qs -c ws-games"
+                        "env -u QML_IMPORT_PATH -u QML2_IMPORT_PATH /usr/bin/qs -c ws-games"
                     ))
 
                     -- Webapps (Mod+Ctrl+T/Y/S/D)
