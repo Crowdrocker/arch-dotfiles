@@ -3,6 +3,7 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 AUR_HELPER="paru"
+BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d_%H%M%S)"
 
 echo "==> 1. Enabling multilib & updating system..."
 sudo sed -i '/^#\[multilib\]/,/^#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
@@ -32,12 +33,26 @@ if [[ -s "$REPO_DIR/flatpak.txt" ]] && command -v flatpak >/dev/null 2>&1; then
     grep -vE '^\s*(#|$)' "$REPO_DIR/flatpak.txt" | xargs -r flatpak install -y flathub
 fi
 
-echo "==> 6. Stowing dotfiles into $HOME..."
+echo "==> 6. Backing up conflicting files & stowing dotfiles into $HOME..."
 mkdir -p "$HOME/.config" "$HOME/.local/bin"
 if [[ -d "$REPO_DIR/stow" ]]; then
     cd "$REPO_DIR/stow"
     for pkg in */; do
-        [[ -d "$pkg" ]] && stow -v -R -t "$HOME" "${pkg%/}"
+        pkg="${pkg%/}"
+        [[ -d "$pkg" ]] || continue
+
+        # Move any existing real files (e.g. Ryoku defaults) that would block stow symlinks
+        while IFS= read -r -d '' src_file; do
+            rel_path="${src_file#"$pkg"/}"
+            dest_file="$HOME/$rel_path"
+            if [[ -e "$dest_file" && ! -L "$dest_file" ]]; then
+                mkdir -p "$BACKUP_DIR/$(dirname "$rel_path")"
+                mv "$dest_file" "$BACKUP_DIR/$rel_path"
+                echo "    Backed up $dest_file -> $BACKUP_DIR/$rel_path"
+            fi
+        done < <(find "$pkg" -type f -print0)
+
+        stow -v -R -t "$HOME" "$pkg"
     done
 fi
 
