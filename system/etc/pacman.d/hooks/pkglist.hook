@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Updating explicit official and AUR package lists in arch-dotfiles...
+When = PostTransaction
+Exec = /bin/sh -c '/usr/bin/pacman -Qqen > /mnt/LINUXDRIVE/github/arch-dotfiles/pkglist.txt && /usr/bin/pacman -Qqem > /mnt/LINUXDRIVE/github/arch-dotfiles/aurlist.txt && chown wehttamsnaps:wehttamsnaps /mnt/LINUXDRIVE/github/arch-dotfiles/pkglist.txt /mnt/LINUXDRIVE/github/arch-dotfiles/aurlist.txt'

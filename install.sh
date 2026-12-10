@@ -2,14 +2,14 @@
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-AUR_HELPER="paru" # or yay
+AUR_HELPER="paru"
 
 echo "==> 1. Enabling multilib & updating system..."
 sudo sed -i '/^#\[multilib\]/,/^#Include = \/etc\/pacman.d\/mirrorlist/ s/^#//' /etc/pacman.conf
 sudo pacman -Syu --needed --noconfirm base-devel git stow
 
 echo "==> 2. Installing official packages from pkglist.txt..."
-if [[ -f "$REPO_DIR/pkglist.txt" ]]; then
+if [[ -s "$REPO_DIR/pkglist.txt" ]]; then
     grep -vE '^\s*(#|$)' "$REPO_DIR/pkglist.txt" | sudo pacman -S --needed --noconfirm -
 fi
 
@@ -22,23 +22,31 @@ if ! command -v "$AUR_HELPER" >/dev/null 2>&1; then
 fi
 
 echo "==> 4. Installing AUR packages from aurlist.txt..."
-if [[ -f "$REPO_DIR/aurlist.txt" ]]; then
+if [[ -s "$REPO_DIR/aurlist.txt" ]]; then
     grep -vE '^\s*(#|$)' "$REPO_DIR/aurlist.txt" | "$AUR_HELPER" -S --needed --noconfirm -
 fi
 
-echo "==> 5. Stowing dotfiles into $HOME..."
-mkdir -p "$HOME/.config" "$HOME/.local/bin"
-cd "$REPO_DIR/stow"
-for pkg in */; do
-    stow -v -R -t "$HOME" "${pkg%/}"
-done
+echo "==> 5. Installing Flatpaks from flatpak.txt..."
+if [[ -s "$REPO_DIR/flatpak.txt" ]] && command -v flatpak >/dev/null 2>&1; then
+    sudo flatpak remote-add --if-not-exists flathub https://flathub.org
+    grep -vE '^\s*(#|$)' "$REPO_DIR/flatpak.txt" | xargs -r flatpak install -y flathub
+fi
 
-echo "==> 6. Copying system configs (/etc)..."
+echo "==> 6. Stowing dotfiles into $HOME..."
+mkdir -p "$HOME/.config" "$HOME/.local/bin"
+if [[ -d "$REPO_DIR/stow" ]]; then
+    cd "$REPO_DIR/stow"
+    for pkg in */; do
+        [[ -d "$pkg" ]] && stow -v -R -t "$HOME" "${pkg%/}"
+    done
+fi
+
+echo "==> 7. Installing system configs (/etc)..."
 if [[ -d "$REPO_DIR/system/etc" ]]; then
     sudo cp -rn "$REPO_DIR/system/etc/." /etc/
 fi
 
-echo "==> 7. Enabling essential systemd services..."
+echo "==> 8. Enabling essential systemd services..."
 SERVICES=(
     NetworkManager.service
     bluetooth.service
