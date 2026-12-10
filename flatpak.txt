@@ -1,0 +1,10 @@
+com.github.tchx84.Flatseal
+com.heroicgameslauncher.hgl
+com.obsproject.Studio
+com.steamgriddb.SGDBoop
+com.vysp3r.ProtonPlus
+io.github.flattool.Warehouse
+io.github.kolunmi.Bazaar
+net.davidotek.pupgui2
+org.desktop_plus.desktop-plus
+org.gnome.Loupe

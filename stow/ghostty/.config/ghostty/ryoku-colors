@@ -1,0 +1,25 @@
+# Ryoku palette -> ghostty. Rendered by matugen; do not edit. Your own settings
+# live in ~/.config/ghostty/config, which includes this file for the colours.
+
+background = #1a120e
+foreground = #f0dfd8
+cursor-color = #ffb690
+cursor-text = #542202
+selection-background = #5c4032
+selection-foreground = #ffdbcb
+palette = 0=#322823
+palette = 1=#ffb4ab
+palette = 2=#ffb690
+palette = 3=#cfc890
+palette = 4=#e6beab
+palette = 5=#ffdbcb
+palette = 6=#ffdbcb
+palette = 7=#d7c2b9
+palette = 8=#a08d84
+palette = 9=#ffb4ab
+palette = 10=#ffdbcb
+palette = 11=#ebe4aa
+palette = 12=#ffdbcb
+palette = 13=#ffb690
+palette = 14=#a08d84
+palette = 15=#f0dfd8
