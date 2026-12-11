@@ -95,7 +95,9 @@ binds {
     Super+Shift+T { spawn "kate"; }
     Super+O { spawn "flatpak" "run" "com.obsproject.Studio"; }
     Super+Alt+S { spawn-sh "sound-system steam-launch && steam"; }
-    Super+Alt+C { spawn "ws-control-center"; }
+    Mod+Shift+C { spawn "ws-control-center"; }
+    Mod+J { spawn "ghostty" "-e" "jarvis" "interactive"; }
+    Mod+Alt+V { spawn "jarvis-listen" "--once"; }
 
     // Standalone QuickShell Game Launcher (strip Ryoku QML_IMPORT_PATH)
     Super+Alt+G repeat=false { spawn-sh "env -u QML_IMPORT_PATH -u QML2_IMPORT_PATH qs -c ws-games"; }
@@ -918,3 +920,6 @@ layer-rule {
     }
 }
 // <<< ryoku-import <<<
+
+// ── Ensure Ryoku Shell gets WAYLAND_DISPLAY & NIRI_SOCKET on boot ─────────
+spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP NIRI_SOCKET && systemctl --user restart ryoku-shell.service"
