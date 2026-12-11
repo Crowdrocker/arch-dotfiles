@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec "/mnt/LINUXDRIVE/github/WS-Control-Center/src-tauri/target/release/ws-control-center" "$@"
