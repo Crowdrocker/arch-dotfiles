@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+if [[ "$1" == "eno1" && "$2" == "up" ]]; then
+    /usr/bin/ethtool --set-eee eno1 eee off
+fi
