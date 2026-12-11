@@ -1,0 +1,182 @@
+binds {
+    Super+Shift+Return { spawn-sh "noctalia msg panel-toggle wallpaper"; }
+    Super+S { spawn-sh "noctalia msg panel-toggle control-center"; }
+    Super+Ctrl+Return { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Super+Alt+L { spawn-sh "noctalia msg session lock"; }
+    Super+Shift+Q { spawn-sh "noctalia msg panel-toggle session"; }
+    XF86AudioPause { spawn-sh "noctalia msg media stop"; }
+    Super+G { spawn-sh "inir overlay toggle"; }
+    Super+Ctrl+Shift+L { spawn-sh "inir lock focus"; }
+    Super+Shift+X { spawn-sh "inir region ocr"; }
+    Super+Alt+S { spawn-sh "sh -c 'inir region screenshot && /usr/bin/sound-system screenshot'"; }
+    Ctrl+Alt+T { spawn-sh "inir wallpaperSelector toggle"; }
+    Super+Slash { spawn-sh "inir cheatsheet toggle"; }
+    Ctrl+Alt+F { spawn-sh "inir equalizer toggle"; }
+    Super+Alt+F12 { spawn-sh "sh -c 'pkill -USR2 mangohud'"; }
+    Super+Alt+Space { spawn-sh "jarvis-menu main"; }
+    Super+Alt+A { spawn-sh "jarvis-menu apps"; }
+    Super+Alt+Slash { spawn-sh "jarvis-menu command"; }
+    Super+Alt+J { spawn-sh "konsole -e jarvis interactive"; }
+    Super+Y { spawn-sh "shelly-ui"; }
+    Super+Shift+Y { spawn-sh "sh -c 'ghostty -e unipkg launch-tui'"; }
+    Super+Ctrl+G { spawn-sh "/usr/bin/glyphs --dictionary"; }
+    Super+Alt+W { spawn-sh "sh -c 'pkill -f \"[p]ython3 /usr/bin/glyphs\"'"; }
+    Super+Shift+Tab { spawn-sh "sh -c 'ghostty -e ~/.config/snapsos/tuis/project-select.sh'"; }
+    Super+Alt+B { spawn-sh "sh -c '/usr/bin/sound-system launch-firefox && firefox'"; }
+    Super+Shift+T { spawn-sh "kate"; }
+    Super+Ctrl+T { spawn-sh "sh -c '~/.config/niri/scripts/webapp-launcher.sh twitch'"; }
+    Super+Ctrl+Y { spawn-sh "sh -c '~/.config/niri/scripts/webapp-launcher.sh youtube'"; }
+    Super+Ctrl+S { spawn-sh "sh -c '~/.config/niri/scripts/webapp-launcher.sh spotify'"; }
+    Super+Ctrl+D { spawn-sh "sh -c '~/.config/niri/scripts/webapp-launcher.sh discord'"; }
+    Super+Shift+G { spawn-sh "gamemode"; }
+    Super+Alt+G { spawn-sh "/run/current-system/sw/bin/qs -c ws-games"; }
+    Super+Ctrl+F10 { spawn-sh "sh -c '~/.config/snapsos/wayshell/configs/ss-capture.sh active'"; }
+    Super+Shift+F10 { spawn-sh "sh -c '~/.config/snapsos/wayshell/configs/ss-capture.sh output'"; }
+    Super+Ctrl+Shift+F10 { spawn-sh "sh -c '~/.config/snapsos/wayshell/configs/ss-capture.sh screen'"; }
+    Ctrl+Print { spawn-sh "~/.config/snapsos/wayshell/configs/ss-capture.sh output"; }
+    Alt+Print { spawn-sh "~/.config/snapsos/wayshell/configs/ss-capture.sh active"; }
+    Super+Ctrl+Print { spawn-sh "~/.config/snapsos/wayshell/configs/ss-mode-cycle.sh"; }
+    Ctrl+Super+Space { spawn-sh "inir mpris playPause"; }
+    Super+Alt+N { spawn-sh "inir mpris next"; }
+    Super+Alt+P { spawn-sh "inir mpris previous"; }
+    Super+Shift+P { spawn-sh "inir mpris playPause"; }
+    Super+Shift+N { spawn-sh "inir mpris next"; }
+    Super+Shift+B { spawn-sh "inir mpris previous"; }
+    Super+Shift+F { fullscreen-window; }
+    Super+Ctrl+Shift+R { switch-preset-window-height; }
+    Super+Shift+H { move-column-left; }
+    Super+Shift+L { move-column-right; }
+    Super+Shift+K { move-window-up; }
+    Super+Shift+J { move-window-down; }
+    Super+Minus { set-column-width "-10%"; }
+    Super+Equal { set-column-width "+10%"; }
+    Super+Shift+Minus { set-window-height "-10%"; }
+    Super+Shift+Equal { set-window-height "+10%"; }
+    Super+1 { focus-workspace 1; }
+    Super+2 { focus-workspace 2; }
+    Super+3 { focus-workspace 3; }
+    Super+4 { focus-workspace 4; }
+    Super+5 { focus-workspace 5; }
+    Super+6 { focus-workspace 6; }
+    Super+7 { focus-workspace 7; }
+    Super+8 { focus-workspace 8; }
+    Super+9 { focus-workspace 9; }
+    Super+KP_Insert { focus-workspace 10; }
+    Super+Alt+KP_End { move-window-to-workspace 1; }
+    Super+Alt+KP_Down { move-window-to-workspace 2; }
+    Super+Alt+KP_Next { move-window-to-workspace 3; }
+    Super+Alt+KP_Left { move-window-to-workspace 4; }
+    Super+Alt+KP_Begin { move-window-to-workspace 5; }
+    Super+Alt+KP_Right { move-window-to-workspace 6; }
+    Super+Alt+KP_Home { move-window-to-workspace 7; }
+    Super+Alt+KP_Up { move-window-to-workspace 8; }
+    Super+Alt+KP_Prior { move-window-to-workspace 9; }
+    Super+Alt+KP_Insert { move-window-to-workspace 10; }
+    Super+Shift+KP_End { move-window-to-workspace 1 focus=false; }
+    Super+Shift+KP_Down { move-window-to-workspace 2 focus=false; }
+    Super+Shift+KP_Next { move-window-to-workspace 3 focus=false; }
+    Super+Shift+KP_Left { move-window-to-workspace 4 focus=false; }
+    Super+Shift+KP_Begin { move-window-to-workspace 5 focus=false; }
+    Super+Shift+KP_Right { move-window-to-workspace 6 focus=false; }
+    Super+Shift+KP_Home { move-window-to-workspace 7 focus=false; }
+    Super+Shift+KP_Up { move-window-to-workspace 8 focus=false; }
+    Super+Shift+KP_Prior { move-window-to-workspace 9 focus=false; }
+    Super+Shift+KP_Insert { move-window-to-workspace 10 focus=false; }
+    Super+Ctrl+WheelScrollUp { move-column-to-workspace-up; }
+    Super+Ctrl+WheelScrollDown { move-column-to-workspace-down; }
+    Super+Ctrl+Page_Up { move-workspace-up; }
+    Super+Ctrl+Page_Down { move-workspace-down; }
+    Super+Alt+H { focus-monitor-left; }
+    Super+Ctrl+Shift+Left { move-column-to-monitor-left; }
+    Super+Ctrl+Shift+Right { move-column-to-monitor-right; }
+    Super+Ctrl+Shift+Up { move-column-to-monitor-up; }
+    Super+Ctrl+Shift+Down { move-column-to-monitor-down; }
+    Super+Q repeat=false { spawn-sh "jq -e '(.barStyle // \"qsbar\") == \"iris\" and .inir.closeConfirm.enabled == true' \"${XDG_CONFIG_HOME:-$HOME/.config}/ryoku/shell.json\" >/dev/null 2>&1 && qs -c shell ipc call closeConfirm trigger || niri msg action close-window"; }
+    Super+A { toggle-window-floating; }
+    Super+R { switch-preset-column-width; }
+    Super+T { toggle-column-tabbed-display; }
+    Super+D { maximize-column; }
+    Super+C { center-column; }
+    Alt+Tab { focus-window-previous; }
+    Super+Left { focus-column-or-monitor-left; }
+    Super+Right { focus-column-or-monitor-right; }
+    Super+Up { focus-window-or-monitor-up; }
+    Super+Down { focus-window-or-monitor-down; }
+    Super+Home { focus-column-first; }
+    Super+End { focus-column-last; }
+    Super+bracketleft { consume-or-expel-window-left; }
+    Super+bracketright { consume-or-expel-window-right; }
+    Super+Ctrl+R { reset-window-height; }
+    Super+0 { focus-workspace 10; }
+    Super+Alt+1 { move-window-to-workspace 1; }
+    Super+Alt+2 { move-window-to-workspace 2; }
+    Super+Alt+3 { move-window-to-workspace 3; }
+    Super+Alt+4 { move-window-to-workspace 4; }
+    Super+Alt+5 { move-window-to-workspace 5; }
+    Super+Alt+6 { move-window-to-workspace 6; }
+    Super+Alt+7 { move-window-to-workspace 7; }
+    Super+Alt+8 { move-window-to-workspace 8; }
+    Super+Alt+9 { move-window-to-workspace 9; }
+    Super+Alt+0 { move-window-to-workspace 10; }
+    Super+Shift+1 { move-window-to-workspace 1 focus=false; }
+    Super+Shift+2 { move-window-to-workspace 2 focus=false; }
+    Super+Shift+3 { move-window-to-workspace 3 focus=false; }
+    Super+Shift+4 { move-window-to-workspace 4 focus=false; }
+    Super+Shift+5 { move-window-to-workspace 5 focus=false; }
+    Super+Shift+6 { move-window-to-workspace 6 focus=false; }
+    Super+Shift+7 { move-window-to-workspace 7 focus=false; }
+    Super+Shift+8 { move-window-to-workspace 8 focus=false; }
+    Super+Shift+9 { move-window-to-workspace 9 focus=false; }
+    Super+Shift+0 { move-window-to-workspace 10 focus=false; }
+    Super+Page_Up { focus-workspace-up; }
+    Super+Page_Down { focus-workspace-down; }
+    Super+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Super+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Super+Tab { toggle-overview; }
+    Super+Alt+Up { focus-monitor-up; }
+    Super+Alt+Down { focus-monitor-down; }
+    Super+Ctrl+Alt+Left { move-workspace-to-monitor-left; }
+    Super+Ctrl+Alt+Right { move-workspace-to-monitor-right; }
+    Super+Ctrl+Alt+Up { move-workspace-to-monitor-up; }
+    Super+Ctrl+Alt+Down { move-workspace-to-monitor-down; }
+    Super+P { spawn "ryoku-wm-niri" "act" "output.cycle"; }
+    Super+Return { spawn "ryoku-app" "terminal"; }
+    Super+E { spawn "ryoku-app" "files"; }
+    Super+B { spawn "ryoku-app" "browser"; }
+    Super+N { spawn "ryoku-app" "editor"; }
+    Super+O { spawn "ryoku-app" "notes"; }
+    Super+Alt+E { spawn "kitty" "-e" "yazi"; }
+    Super+J { spawn "ryotunes"; }
+    Super+Space { spawn "ryoku-shell" "launcher"; }
+    Super+K { spawn-sh "pkill -x -f 'qs -c keys' 2>/dev/null || env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoku-keys.lock qs -c keys"; }
+    Super+L { spawn "ryoku-shell" "lock"; }
+    Super+Escape allow-inhibiting=false { spawn "ryoku-shell" "quicksettings"; }
+    Super+W { spawn "ryogami" "wallpaper" "ui"; }
+    Super+Shift+W { spawn "ryogami" "wallpaper" "random"; }
+    Super+Shift+V { spawn-sh "ryoku-summon ryovm env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryovm.lock qs -c ryovm"; }
+    Super+V { spawn "ryoku-shell" "clipboard"; }
+    Super+M { spawn "ryoku-shell" "visualizer"; }
+    Super+Shift+M { spawn "ryoku-shell" "visualizer-overlay"; }
+    Super+Alt+M { spawn "ryoku-shell" "visualizer-place"; }
+    Super+grave repeat=false { spawn "ryoku-shell" "voice"; }
+    Super+comma { spawn "ryoku-shell" "hub" "open"; }
+    Super+Shift+D { spawn "ryoku-shell" "hub" "open" "widgets"; }
+    Super+Shift+S { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock qs -c ryoshot; fi"; }
+    Print { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock qs -c ryoshot; fi"; }
+    Shift+Print { spawn-sh "if command -v ryoku-qs >/dev/null 2>&1; then flock -n -o /tmp/ryoshot.lock env RYOSHOT_MODE=monitor ryoku-qs -c ryoshot; else env QML_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" QML2_IMPORT_PATH=\"$HOME/.local/lib/qt6/qml\" flock -n -o /tmp/ryoshot.lock env RYOSHOT_MODE=monitor qs -c ryoshot; fi"; }
+    Super+Shift+C { spawn "hyprpicker" "-a"; }
+    Super+Shift+A { spawn "ryoku-restart-audio"; }
+    Super+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    XF86AudioRaiseVolume allow-when-locked=true { spawn "ryoku-volume" "up"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "ryoku-volume" "down"; }
+    XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
+    XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn "ryoku-cmd-brightness" "+5"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "ryoku-cmd-brightness" "-5"; }
+    XF86TouchpadToggle allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "toggle"; }
+    XF86TouchpadOn allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "on"; }
+    XF86TouchpadOff allow-when-locked=true repeat=false { spawn "ryoku-wm-niri" "act" "input.touchpad" "off"; }
+}

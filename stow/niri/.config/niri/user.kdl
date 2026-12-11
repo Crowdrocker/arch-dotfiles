@@ -1,0 +1,1005 @@
+// Yours, and the last file niri reads, so anything here beats both the seeds
+// and the Hub's generated config. Seeded once and never touched by an update.
+//
+// Add a bind, override a setting, or drop in a window rule:
+//
+//   binds {
+//       Mod+Shift+T { spawn "kitty"; }
+//   }
+//
+// A chord already bound in rebinds.kdl is replaced by one you set here.
+// >>> ryoku-import 20261206-121247 >>>
+// imported 20261206-121247 from /home/wehttamsnaps/.config/niri
+switch-events {
+    lid-close {
+        spawn "ryoku-clamshell" "policy" "close"
+    }
+    lid-open {
+        spawn "ryoku-clamshell" "policy" "open"
+    }
+}
+
+window-rule {
+    match title="^Welcome to Ryoku$"
+    open-floating true
+    default-column-width { fixed 1180; }
+    default-window-height { fixed 760; }
+}
+
+window-rule {
+    match title="^Rashin$"
+    open-floating true
+    default-column-width { fixed 1280; }
+    default-window-height { fixed 820; }
+}
+
+window-rule {
+    match title="^ryoku-phone-.*$"
+    open-floating true
+    default-column-width { fixed 520; }
+    default-window-height { fixed 860; }
+}
+
+layer-rule {
+    match namespace="ryoku-overview-backdrop"
+    place-within-backdrop true
+}
+
+window-rule {
+    match app-id="^ryomanager$"
+
+    open-floating true
+    default-floating-position x=0.5 y=0.5 relative-to="bottom-right"
+
+    min-width 1120
+    min-height 720
+    max-width 1560
+    max-height 980
+
+    geometry-corner-radius 8
+    clip-to-geometry true
+}
+
+/- binds {
+    Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
+}
+
+/- binds {
+    Mod+Left                            { focus-column-left; }
+}
+
+/- binds {
+    Mod+H                               { focus-column-left; }
+}
+
+/- binds {
+    Mod+Right                           { focus-column-right; }
+}
+
+/- binds {
+    Mod+L                               { focus-column-right; }
+}
+
+/- binds {
+    Mod+Up                              { focus-window-up; }
+}
+
+/- binds {
+    Mod+K                               { focus-window-up; }
+}
+
+/- binds {
+    Mod+Down                            { focus-window-down; }
+}
+
+/- binds {
+    Mod+J                               { focus-window-down; }
+}
+
+/- binds {
+    Mod+CTRL+Home                       { move-column-to-first; }
+}
+
+/- binds {
+    Mod+CTRL+End                        { move-column-to-last; }
+}
+
+/- binds {
+    Mod+Shift+V                         { switch-focus-between-floating-and-tiling; }
+}
+
+/- binds {
+    Mod+Comma                           { consume-window-into-column; }
+}
+
+/- binds {
+    Mod+Period                          { expel-window-from-column; }
+}
+
+/- binds {
+    Mod+Shift+R                         { switch-preset-column-width-back; }
+}
+
+/- binds {
+    Mod+WheelScrollRight                { focus-column-right; }
+}
+
+/- binds {
+    Mod+WheelScrollLeft                 { focus-column-left; }
+}
+
+/- binds {
+    Mod+Shift+WheelScrollDown           { focus-column-right; }
+}
+
+/- binds {
+    Mod+Shift+WheelScrollUp             { focus-column-left; }
+}
+
+/- binds {
+    Mod+CTRL+1                          { move-column-to-workspace 1; }
+}
+
+/- binds {
+    Mod+CTRL+2                          { move-column-to-workspace 2; }
+}
+
+/- binds {
+    Mod+CTRL+3                          { move-column-to-workspace 3; }
+}
+
+/- binds {
+    Mod+CTRL+4                          { move-column-to-workspace 4; }
+}
+
+/- binds {
+    Mod+CTRL+5                          { move-column-to-workspace 5; }
+}
+
+/- binds {
+    Mod+CTRL+6                          { move-column-to-workspace 6; }
+}
+
+/- binds {
+    Mod+CTRL+7                          { move-column-to-workspace 7; }
+}
+
+/- binds {
+    Mod+CTRL+8                          { move-column-to-workspace 8; }
+}
+
+/- binds {
+    Mod+CTRL+9                          { move-column-to-workspace 9; }
+}
+
+/- binds {
+    Mod+TAB                             { focus-workspace-previous; }
+}
+
+/- binds {
+    Mod+CTRL+F                          { expand-column-to-available-width; }
+}
+
+/- binds {
+    Mod+CTRL+C                          { center-visible-columns; }
+}
+
+/- binds {
+    Mod+M                               { maximize-window-to-edges; }
+}
+
+/- binds {
+    CTRL+Shift+1                        { screenshot; }
+}
+
+/- binds {
+    CTRL+Shift+2                        { screenshot-screen; }
+}
+
+/- binds {
+    CTRL+Shift+3                        { screenshot-window; }
+}
+
+/- binds {
+    CTRL+ALT+Delete                     { quit; }
+}
+
+/- binds {
+    Mod+Shift+P                         { power-off-monitors; }
+}
+
+blur {
+        passes 2        // more passes = stronger blur (default: 3)
+        offset 3.0      // sample distance per pass (default: 3.0)
+        noise 0.03      // grain overlay (default: 0.02)
+        saturation 1.0  // color saturation boost (default: 1.5)
+    }
+
+debug {
+        // Allows notification actions and window activation from Noctalia.
+        honor-xdg-activation-with-invalid-serial
+    }
+
+window-rule {
+        geometry-corner-radius 20 // Set every window radius to 20
+        clip-to-geometry true
+    }
+
+window-rule {
+        match app-id="dev.noctalia.Noctalia"
+        open-floating true
+        default-column-width { fixed 1080; }
+        default-window-height { fixed 920; }
+    }
+
+window-rule {
+        match app-id="steam"
+        exclude title=r#"^[Ss]team$"#
+        open-floating true
+    }
+
+window-rule {
+       match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+       default-floating-position x=10 y=10 relative-to="bottom-right"
+       open-focused false
+    }
+
+layer-rule {
+        match namespace="^noctalia-wallpaper"
+        place-within-backdrop true
+    }
+
+layer-rule {
+        match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+        background-effect {
+          xray false
+          // blur false
+        }
+    }
+
+input {
+    touchpad {
+        tap-button-map "left-right-middle"
+    }
+}
+
+output "DP-1" {
+    mode "1920x1080@60.000"
+    scale 1.0
+    // This is the primary anchor point on the left
+    position x=0 y=0
+    variable-refresh-rate // On-demand adaptive synchronization
+    focus-at-startup
+    backdrop-color "#001100"
+}
+
+output "DP-2" {
+    mode "1920x1080@60.000"
+    scale 1.0
+    // Positioned right of the main monitor (shifted by the 1920 width of DP-1)
+    position x=1920 y=0
+    backdrop-color "#001100"
+}
+
+workspace "1" { open-on-output "DP-1"; }
+
+workspace "2" { open-on-output "DP-1"; }
+
+workspace "3" { open-on-output "DP-1"; }
+
+workspace "5" { open-on-output "DP-1"; }
+
+workspace "6" { open-on-output "DP-1"; }
+
+workspace "4" { open-on-output "DP-2"; }
+
+workspace "7" { open-on-output "DP-2"; }
+
+workspace "8" { open-on-output "DP-2"; }
+
+workspace "9" { open-on-output "DP-2"; }
+
+workspace "10" { open-on-output "DP-2"; }
+
+window-rule {
+    match app-id="^steam$"
+    match title="Tom Clancy's The Division"
+    match title="Tom Clancy's The Division 2"
+    match title="Cyberpunk 2077"
+    match title="Fallout 4"
+    match title="FarCry 5"
+    match title="Ghost Recon Breakpoint"
+    match title="Marvel's Avengers"
+    match title="Need for Speed Payback"
+    match title="Rise of the Tomb Raider"
+    match title="Shadow of the Tomb Raider"
+    match title="The First Descendant"
+    match title="Warframe"
+    match title="Watch Dogs"
+    match title="Watch Dogs 2"
+    match title="Watch Dogs: Legion"
+    match title="Call of Duty"
+    open-maximized true
+    open-on-workspace "3"
+    draw-border-with-background false
+}
+
+window-rule {
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id="^com.mitchellh.ghostty$"
+    match app-id="^kitty$"
+    match app-id="^Alacritty$"
+    match app-id="^foot$"
+    draw-border-with-background false
+    open-on-workspace "2"
+}
+
+window-rule {
+    match at-startup=true app-id="discord"
+    match app-id="^qpwgraph$"
+    open-on-workspace "7"
+    open-maximized true
+}
+
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.9
+}
+
+window-rule {
+    match app-id=r#"^org\.wezfurlong\.wezterm$"#
+    default-column-width {}
+}
+
+window-rule {
+    match app-id="steam" title=r#"^notificationtoasts_\d+_desktop$"#
+    open-floating true
+    open-focused false
+    default-floating-position x=10 y=10 relative-to="bottom-right"
+}
+
+window-rule {
+    match app-id=r#"^xembedsniproxy$"#
+    open-floating true
+    open-focused false
+    opacity 0.0
+    focus-ring { off; }
+    border { off; }
+    shadow { off; }
+}
+
+window-rule {
+    match app-id=r#"^(gamescope|steam_app_\d+|dota2|minecraft|wine|wine64)$"#
+    match title=r#"^(Tom Clancy's The Division( 2)?|Cyberpunk 2077|Fallout 4|FarCry 5|Ghost Recon Breakpoint|Marvel's Avengers|Need for Speed Payback|(Rise|Shadow) of the Tomb Raider|The First Descendant|Warframe|Watch Dogs( 2|: Legion)?|Call of Duty)$"#
+
+    open-on-workspace "3"
+    open-fullscreen true
+    geometry-corner-radius 0
+    clip-to-geometry false
+    opacity 1.0
+    draw-border-with-background false
+
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+}
+
+window-rule {
+    match app-id=r#"^(net\.lutris\.Lutris|lutris|heroic|com\.heroicgameslauncher\.hgl|org\.prismlauncher\.PrismLauncher|bottles)$"#
+
+    open-on-workspace "3"
+    open-maximized true
+    geometry-corner-radius 0
+    clip-to-geometry false
+}
+
+window-rule {
+    match app-id="^steam$" title=r#"^(Steam Settings|Friends List|Chat|Music Player|Screenshot Manager|Special Offers|Servers|Screenshots|News|Game Servers|Remote Play)$"#
+    match app-id=r#"^steam_app_\d+$"# title="^Settings$"
+
+    open-floating true
+    geometry-corner-radius 12
+
+    border {
+        width 3
+        active-gradient from="#00f3ff" to="#ff00a0" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#1a1c23" to="#251b2e" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^steamtinkerlaunch$"
+    match title="^SteamTinkerLaunch"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    border {
+        width 2
+        active-gradient from="#f38ba8" to="#89b4fa" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=90 relative-to="workspace-view"
+    }
+    focus-ring {
+        width 3
+        active-gradient from="#f9e2af" to="#a6e3a1" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#45475a" to="#585b70" angle=90 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^steamtinkerlaunch$"
+    match title="^SteamTinkerLaunch.*Terminal"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="^steamtinkerlaunch$"
+    match title="^SteamTinkerLaunch.*Config"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match app-id="^vortex$"
+    match title="^Vortex"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1600; }
+    default-window-height { fixed 1000; }
+    border {
+        width 2
+        active-gradient from="#f38ba8" to="#89b4fa" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=90 relative-to="workspace-view"
+    }
+    focus-ring {
+        width 3
+        active-gradient from="#f9e2af" to="#a6e3a1" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#45475a" to="#585b70" angle=90 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^vortex$"
+    match title="^Vortex.*Select.*Game"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="^vortex$"
+    match title="^Vortex.*Plugin$|^Vortex.*Mod"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="^vortex$"
+    match title="^Vortex.*Deployment$|^Vortex.*Log"
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match app-id="^modorganizer2$|^mo2$"
+    match title="^Mod Organizer"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1500; }
+    default-window-height { fixed 950; }
+    border {
+        width 2
+        active-gradient from="#f38ba8" to="#89b4fa" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=90 relative-to="workspace-view"
+    }
+    focus-ring {
+        width 3
+        active-gradient from="#f9e2af" to="#a6e3a1" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#45475a" to="#585b70" angle=90 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^modorganizer2$|^mo2$"
+    match title="^Mod Organizer.*Mod List"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="^modorganizer2$|^mo2$"
+    match title="^Mod Organizer.*Plugin"
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 750; }
+}
+
+window-rule {
+    match app-id="^modorganizer2$|^mo2$"
+    match title="^Mod Organizer.*Archive"
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match app-id="^modorganizer2$|^mo2$"
+    match title="^Mod Organizer.*Executables"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 650; }
+}
+
+window-rule {
+    match app-id="^wabbajack$"
+    match title="^Wabbajack"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    border {
+        width 2
+        active-gradient from="#f38ba8" to="#89b4fa" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=90 relative-to="workspace-view"
+    }
+    focus-ring {
+        width 3
+        active-gradient from="#f9e2af" to="#a6e3a1" angle=90 relative-to="workspace-view"
+        inactive-gradient from="#45475a" to="#585b70" angle=90 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^wabbajack$"
+    match title="^Wabbajack.*Download$|^Wabbajack.*Progress"
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="^wabbajack$"
+    match title="^Wabbajack.*Select$|^Wabbajack.*Choose"
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="^wabbajack$"
+    match title="^Wabbajack.*Log$|^Wabbajack.*Console"
+    open-floating true
+    default-column-width { fixed 1100; }
+    default-window-height { fixed 750; }
+}
+
+window-rule {
+    match app-id="^nexusmodmanager$|^nmm$"
+    match title="^Nexus Mod Manager"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+}
+
+window-rule {
+    match app-id="^loot$"
+    match title="^LOOT"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1300; }
+    default-window-height { fixed 850; }
+}
+
+window-rule {
+    match app-id="^xedit$|^tesedit$|^foedit$|^sseedit$"
+    match title="^xEdit$|^TESVEdit$|^FO4Edit$|^SSEEdit$"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+}
+
+window-rule {
+    match app-id="^creationkit$|^ck64$"
+    match title="^Creation Kit"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1600; }
+    default-window-height { fixed 1000; }
+}
+
+window-rule {
+    match app-id="^bodyslide$|^outfitstudio$"
+    match title="^BodySlide$|^Outfit Studio"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+}
+
+window-rule {
+    match app-id="^fnis$|^nemesis$"
+    match title="^FNIS$|^GenerateFNISForMod$|^Nemesis"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 650; }
+}
+
+window-rule {
+    match app-id="^winetricks$"
+    match title="^winetricks"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id="^winecfg$"
+    match title="^Wine configuration"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 700; }
+    default-window-height { fixed 550; }
+}
+
+window-rule {
+    match app-id="^p7zip$|^ark$|^file-roller$"
+    match title="^Archive|^7-Zip|^ark"
+    open-floating true
+    default-column-width { fixed 900; }
+    default-window-height { fixed 650; }
+}
+
+window-rule {
+    match app-id="^nexusmods-webapp$"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+}
+
+window-rule {
+    match app-id="^loot-webapp$"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1300; }
+    default-window-height { fixed 850; }
+}
+
+window-rule {
+    match app-id="^ghostty$|^kitty$|^alacritty$"
+    match title="^modding$|^stl$|^vortex$|^mo2"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match title="Welcome to WehttamSnaps"
+    match app-id="^python3$|^python$"
+    geometry-corner-radius 8
+    open-floating true
+    default-column-width { fixed 1000; }
+    default-window-height { fixed 700; }
+}
+
+window-rule {
+    match app-id="^amethyst$"
+    match title="^Amethyst"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1500; }
+    default-window-height { fixed 950; }
+    border {
+        width 3
+        active-gradient from="#00f3ff" to="#ff00a0" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#1a1c23" to="#251b2e" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="firefox$" title="^Picture-in-Picture$"
+    match app-id="brave-browser$" title="^Picture-in-Picture$"
+    match app-id="Vivaldi-stable$" title="^Picture-in-Picture$"
+    match title="Picture-in-Picture"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id=r#"^gnome-calculator$"#
+    match app-id=r#"^galculator$"#
+    match app-id=r#"^blueman-manager$"#
+    match app-id=r#"^pavucontrol$"#
+    match app-id=r#"^nm-connection-editor$"#
+    match app-id="^helvum$"
+    match title="^KeyHints$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id=r#"^gnome-control-center$"#
+    match app-id="^nwg-look$"
+    match app-id="^nwg-displays$"
+    match app-id="^nwg-drawer$"
+    match app-id="^lxappearance$"
+    open-floating true
+    default-column-width { fixed 800; }
+    default-window-height { fixed 600; }
+}
+
+window-rule {
+    match app-id=r#"^org\.gnome\."#
+    draw-border-with-background false
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-window-cast-target=true
+    focus-ring {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+    border {
+        inactive-color "#7d0d2d"
+    }
+    shadow {
+        color "#7d0d2d70"
+    }
+    tab-indicator {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+}
+
+window-rule {
+    match app-id=r#"^.*-webapp$"#
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1300; }
+    default-window-height { fixed 850; }
+    focus-ring {
+        width 3
+        active-gradient from="#89b4fa" to="#b4c8fa" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#45475a" to="#585b70" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^youtube-webapp$"
+    match title="YouTube"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    open-on-workspace "7"
+    border {
+        width 2
+        active-gradient from="#ff0000" to="#cc0000" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^twitch-webapp$"
+    match title="Twitch"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    open-on-workspace "7"
+    border {
+        width 2
+        active-gradient from="#9146ff" to="#772ce8" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^spotify-webapp$"
+    match title="Spotify"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1200; }
+    default-window-height { fixed 800; }
+    open-on-workspace "8"
+    border {
+        width 2
+        active-gradient from="#1db954" to="#1ed760" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^discord-webapp$"
+    match title="Discord"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1300; }
+    default-window-height { fixed 900; }
+    open-on-workspace "7"
+    border {
+        width 2
+        active-gradient from="#5865f2" to="#7289da" angle=45 relative-to="workspace-view"
+        inactive-gradient from="#313244" to="#45475a" angle=45 relative-to="workspace-view"
+    }
+}
+
+window-rule {
+    match app-id="^gmail-webapp$"
+    match title="Gmail"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    open-on-workspace "7"
+}
+
+window-rule {
+    match app-id="^github-webapp$"
+    match title="GitHub"
+    geometry-corner-radius 12
+    open-floating true
+    default-column-width { fixed 1400; }
+    default-window-height { fixed 900; }
+    open-on-workspace "2"
+}
+
+animations {
+    recent-windows-close {
+            spring damping-ratio=1.0 stiffness=1000 epsilon=0.001
+        }
+}
+
+/- binds {
+    Mod+Shift+E          { quit; }
+}
+
+/- binds {
+    Mod+Shift+O          { power-off-monitors; }
+}
+
+/- binds {
+    CTRL+Shift+1 hotkey-overlay-title="Screenshot"        { screenshot; }
+}
+
+/- binds {
+    CTRL+Shift+2 hotkey-overlay-title="screenshot-screen" { screenshot-screen; }
+}
+
+/- binds {
+    CTRL+Shift+3 hotkey-overlay-title="screenshot-window" { screenshot-window; }
+}
+
+/- binds {
+    Mod+Left { focus-column-left; }
+}
+
+/- binds {
+    Mod+Right { focus-column-right; }
+}
+
+/- binds {
+    Mod+Up   { focus-window-up; }
+}
+
+/- binds {
+    Mod+Down  { focus-window-down; }
+}
+
+/- binds {
+    Mod+H    { focus-column-left; }
+}
+
+/- binds {
+    Mod+L     { focus-column-right; }
+}
+
+/- binds {
+    Mod+K    { focus-window-up; }
+}
+
+/- binds {
+    Mod+J     { focus-window-down; }
+}
+
+/- binds {
+    Mod+Ctrl+Home { move-column-to-first; }
+}
+
+/- binds {
+    Mod+Ctrl+End { move-column-to-last; }
+}
+
+/- binds {
+    Mod+Ctrl+4 { move-column-to-workspace 4; }
+}
+
+/- binds {
+    Mod+Ctrl+5 { move-column-to-workspace 5; }
+}
+
+/- binds {
+    Mod+Ctrl+6 { move-column-to-workspace 6; }
+}
+
+/- binds {
+    Mod+Ctrl+7 { move-column-to-workspace 7; }
+}
+
+/- binds {
+    Mod+Ctrl+8 { move-column-to-workspace 8; }
+}
+
+/- binds {
+    Mod+Ctrl+9 { move-column-to-workspace 9; }
+}
+
+/- binds {
+    Mod+WheelScrollRight { focus-column-right; }
+}
+
+/- binds {
+    Mod+WheelScrollLeft { focus-column-left; }
+}
+
+/- binds {
+    F10 { screenshot; }
+}
+
+/- binds {
+    Ctrl+F10 { screenshot-screen; }
+}
+
+/- binds {
+    Alt+F10 { screenshot-window; }
+}
+
+layer-rule {
+    match namespace="quickshell:iiBackdrop"
+    place-within-backdrop true
+    opacity 1.0
+}
+
+layer-rule {
+    match namespace="quickshell:wBackdrop"
+    place-within-backdrop true
+    opacity 1.0
+}
+
+layer-rule {
+    match namespace="^quickshell:iris-"
+    background-effect {
+        xray false
+    }
+}
+// <<< ryoku-import <<<
