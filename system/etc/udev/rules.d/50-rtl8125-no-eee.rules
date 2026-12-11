@@ -1,0 +1,1 @@
+ACTION=="add|change", SUBSYSTEM=="net", KERNEL=="eno1", RUN+="/usr/bin/ethtool --set-eee eno1 eee off"

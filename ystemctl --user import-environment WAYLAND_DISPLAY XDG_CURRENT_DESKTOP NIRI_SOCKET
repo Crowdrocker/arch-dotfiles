@@ -1,0 +1,14 @@
+[0;1;32m●[0m jarvis-voice.service - J.A.R.V.I.S. Local Voice Assistant
+     Loaded: loaded (]8;;file://Snapspc/home/wehttamsnaps/.config/systemd/user/jarvis-voice.service\/home/wehttamsnaps/.config/systemd/user/jarvis-voice.service]8;;\; [0;1;32menabled[0m; preset: [0;1;32menabled[0m)
+     Active: [0;1;32mactive (running)[0m since Fri 2026-12-11 01:14:33 CST; 16s ago
+ Invocation: 848ed5e113dc49d99c322a66513c3777
+   Main PID: 1222089 (python)
+      Tasks: 24[0;38:5:245m (limit: 18682)[0m
+     Memory: 358.9M (peak: 502.5M)
+        CPU: 1.405s
+     CGroup: /user.slice/user-1000.slice/user@1000.service/app.slice/jarvis-voice.service
+             ├─[0;38:5:245m1222089 /home/wehttamsnaps/jarvis-voice/.venv/bin/python /home/wehttamsnaps/jarvis-voice/main.py[0m
+             └─[0;38:5:245m1222147 /home/wehttamsnaps/jarvis-voice/.venv/bin/python -c "from multiprocessing.resource_tracker import main;main(4)"[0m
+
+Dec 11 01:14:33 Snapspc systemd[1085]: Started J.A.R.V.I.S. Local Voice Assistant.
+Dec 11 01:14:34 Snapspc python[1222089]: J.A.R.V.I.S. Voice Control Active...
