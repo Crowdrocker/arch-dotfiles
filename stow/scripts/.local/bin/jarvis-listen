@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec /home/wehttamsnaps/jarvis-voice/.venv/bin/python /home/wehttamsnaps/jarvis-voice/main.py "$@"
