@@ -1,0 +1,731 @@
+#!/usr/bin/env python3
+"""
+WehttamSnaps — Game Launcher
+Merges Steam + Faugus Launcher + Lutris + Manual games into a JSON catalog
+for QuickShell (ws-games) or Rofi.
+"""
+
+from __future__ import annotations
+
+import argparse
+import configparser
+import datetime
+import json
+import os
+import re
+import shlex
+import shutil
+import sqlite3
+import subprocess
+import sys
+import urllib.request
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Paths & constants
+# ─────────────────────────────────────────────────────────────────────────────
+
+HOME = Path.home()
+XDG_DATA = Path(os.environ.get("XDG_DATA_HOME", str(HOME / ".local/share")))
+XDG_CACHE = Path(os.environ.get("XDG_CACHE_HOME", str(HOME / ".cache")))
+XDG_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", str(HOME / ".config")))
+
+COVER_CACHE = XDG_CACHE / "wehttamsnaps" / "covers"
+GAMES_CONF = XDG_CONFIG / "wehttamsnaps" / "games.conf"
+SOUND_CMD = "sound-system"
+LOG_FILE = XDG_CACHE / "wehttamsnaps" / "game-launcher.log"
+
+FAUGUS_FLATPAK_ID = "io.github.Faugus.faugus-launcher"
+FAUGUS_FLATPAK_CFG = HOME / ".var/app" / FAUGUS_FLATPAK_ID / "config/faugus-launcher"
+LUTRIS_FLATPAK_DATA = HOME / ".var/app/net.lutris.Lutris/data/lutris"
+STEAM_FLATPAK_DATA = HOME / ".var/app/com.valvesoftware.Steam/.local/share/Steam"
+
+# NOTE: the URLs in the file you sent had lost their host/path (they pointed at
+# "steamstatic.com{appid}/…"). These are the standard Steam CDN locations.
+STEAM_COVER_URL = "https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/library_600x900_2x.jpg"
+STEAM_HEADER_URL = "https://cdn.cloudflare.steamstatic.com/steam/apps/{appid}/header.jpg"
+
+EXCLUDE_RE = re.compile(
+    r"(?i)\b(proton|steam[\s_]runtime|steamworks|steam[\s_]linux|"
+    r"directx|vcredist|dotnet|microsoft[\s_]|redistributable|"
+    r"creation[\s_]kit|sdk|dedicated[\s_]server|dsx)\b"
+)
+
+KNOWN_STEAM_APPIDS: Dict[str, int] = {
+    "tom clancy's the division": 365590,
+    "the division": 365590,
+    "tom clancy's the division 2": 2221490,
+    "the division 2": 2221490,
+    "cyberpunk 2077": 1091500,
+    "fallout 4": 377160,
+    "gotham knights": 1496790,
+    "grand theft auto v": 271590,
+    "grand theft auto v legacy": 271590,
+    "shadow of the tomb raider": 750920,
+}
+
+HIDDEN_GAMES: set = set()
+
+CUSTOM_COVERS: Dict[str, Path] = {
+    "ubisoft connect": XDG_DATA / "game-launcher/covers/ubisoft-connect.png",
+}
+
+COVER_EXTS = ("png", "jpg", "jpeg", "webp")
+
+_DESKTOP_FIELD_CODE_RE = re.compile(r"(?<!%)%[fFuUdDnNickvm]")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Helpers
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _log(msg: str) -> None:
+    try:
+        LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+        with open(LOG_FILE, "a", encoding="utf-8") as f:
+            f.write(f"[{datetime.datetime.now().strftime('%H:%M:%S')}] {msg}\n")
+    except Exception:
+        pass
+
+
+def _slugify(name: str) -> str:
+    return name.lower().replace(" ", "-")
+
+
+def _clean_desktop_exec(exec_cmd: str) -> str:
+    """Strip freedesktop Exec field codes (%u, %U, %f, %F, etc.) cleanly."""
+    cleaned = _DESKTOP_FIELD_CODE_RE.sub("", exec_cmd)
+    cleaned = cleaned.replace("%%", "%")
+    try:
+        tokens = shlex.split(cleaned)
+        tokens = [t for t in tokens if not re.fullmatch(r"%[a-zA-Z]", t)]
+        return shlex.join(tokens) if tokens else cleaned.strip()
+    except ValueError:
+        return re.sub(r"\s+", " ", cleaned).strip()
+
+
+def _fetch_url(url: str, dst: Path) -> bool:
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "WehttamSnaps/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            if resp.status == 200:
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_bytes(resp.read())
+                return True
+    except Exception:
+        pass
+    return False
+
+
+def _custom_cover(name: str) -> Optional[Path]:
+    path = CUSTOM_COVERS.get(name.strip().lower())
+    return path if path and path.exists() else None
+
+
+def _user_cover(cover_s: str) -> Optional[Path]:
+    if not cover_s:
+        return None
+    p = Path(os.path.expanduser(cover_s))
+    return p if p.exists() else None
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Steam
+# ─────────────────────────────────────────────────────────────────────────────
+
+def get_steam_cover(appid: int, fetch_if_missing: bool = False) -> Optional[Path]:
+    dst = COVER_CACHE / f"steam_{appid}.jpg"
+    if dst.exists():
+        return dst
+    if not fetch_if_missing:
+        return None
+
+    for url in (
+        STEAM_COVER_URL.format(appid=appid),
+        STEAM_HEADER_URL.format(appid=appid),
+    ):
+        if _fetch_url(url, dst):
+            _log(f"Downloaded cover: steam/{appid}")
+            return dst
+    return None
+
+
+def _find_steam_roots() -> List[Path]:
+    candidates: List[Path] = [
+        XDG_DATA / "Steam",
+        HOME / ".steam/steam",
+        STEAM_FLATPAK_DATA,
+    ]
+
+    vdf_locations = [
+        HOME / ".local/share/Steam/steamapps/libraryfolders.vdf",
+        HOME / ".steam/steam/steamapps/libraryfolders.vdf",
+        STEAM_FLATPAK_DATA / "steamapps/libraryfolders.vdf",
+    ]
+    for vdf in vdf_locations:
+        if not vdf.exists():
+            continue
+        try:
+            txt = vdf.read_text(errors="ignore")
+            for m in re.finditer(r'"path"\s*"([^"]+)"', txt):
+                raw = m.group(1).replace("\\\\", "/")
+                candidates.append(Path(os.path.expanduser(raw)))
+        except Exception:
+            pass
+
+    candidates += [
+        Path("/mnt/LINUXDRIVE/SteamLibrary"),
+        Path("/mnt/GAMEDRIVE/SteamLibrary"),
+        Path("/run/media/wehttamsnaps/LINUXDRIVE/SteamLibrary"),
+    ]
+
+    seen: set = set()
+    out: List[Path] = []
+    for c in candidates:
+        sa = c / "steamapps"
+        try:
+            resolved = sa.resolve()
+        except Exception:
+            continue
+        if resolved in seen or not sa.exists():
+            continue
+        seen.add(resolved)
+        out.append(sa)
+    return out
+
+
+def _parse_acf(path: Path) -> Tuple[Optional[int], Optional[str]]:
+    try:
+        txt = path.read_text(errors="ignore")
+        m_id = re.search(r'"appid"\s*"(\d+)"', txt)
+        m_name = re.search(r'"name"\s*"([^"]+)"', txt)
+        appid = int(m_id.group(1)) if m_id else None
+        name = m_name.group(1) if m_name else None
+        return appid, name
+    except Exception:
+        return None, None
+
+
+def _local_steam_cover(appid: int, steamapps: Path) -> Optional[Path]:
+    cache = steamapps.parent / "appcache/librarycache"
+    candidates = [
+        cache / str(appid) / "library_600x900.jpg",
+        cache / str(appid) / "header.jpg",
+        cache / f"{appid}_library_600x900.jpg",
+        cache / f"{appid}.jpg",
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return None
+
+
+def scan_steam(fetch_covers: bool = False) -> List[Dict]:
+    games: List[Dict] = []
+    seen_ids: set = set()
+
+    for sa in _find_steam_roots():
+        for acf in sa.glob("appmanifest_*.acf"):
+            appid, name = _parse_acf(acf)
+            if not appid or not name or appid in seen_ids:
+                continue
+            if EXCLUDE_RE.search(name):
+                continue
+
+            seen_ids.add(appid)
+            cover = _local_steam_cover(appid, sa) or get_steam_cover(appid, fetch_if_missing=fetch_covers)
+
+            games.append({
+                "backend": "steam",
+                "id": appid,
+                "name": name,
+                "slug": _slugify(name),
+                "cover": str(cover) if cover else None,
+                "run_command": f"xdg-open steam://rungameid/{appid}",
+            })
+
+    return sorted(games, key=lambda g: g["name"].lower())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Faugus
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _find_faugus_cover(
+    slug: str,
+    name: str,
+    base_dirs: List[Path],
+    fetch_covers: bool = False,
+) -> Optional[Path]:
+    for base in base_dirs:
+        for sub in ("icons", "banners", "covers"):
+            for ext in COVER_EXTS:
+                candidate = base / sub / f"{slug}.{ext}"
+                if candidate.exists():
+                    return candidate
+
+    custom = _custom_cover(name)
+    if custom:
+        return custom
+
+    appid = KNOWN_STEAM_APPIDS.get(name.strip().lower())
+    if appid:
+        cover = get_steam_cover(appid, fetch_if_missing=fetch_covers)
+        if cover:
+            return cover
+
+    return None
+
+
+def _faugus_games_from_json(
+    games_json: Path,
+    is_flatpak: bool,
+    active_dirs: List[Path],
+    seen_slugs: set,
+    fetch_covers: bool,
+) -> List[Dict]:
+    games: List[Dict] = []
+    try:
+        data = json.loads(games_json.read_text(errors="ignore"))
+    except Exception as e:
+        _log(f"Faugus games.json parse error: {e}")
+        return games
+
+    items = data.values() if isinstance(data, dict) else data
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        title = item.get("title") or item.get("name") or item.get("game")
+        slug = item.get("slug") or item.get("id") or (_slugify(title) if title else "")
+        if not title or not slug or slug in seen_slugs:
+            continue
+        seen_slugs.add(slug)
+
+        cover = _find_faugus_cover(slug, title, active_dirs, fetch_covers=fetch_covers)
+        run_cmd = (
+            f"flatpak run {FAUGUS_FLATPAK_ID} --run {shlex.quote(str(slug))}"
+            if is_flatpak
+            else f"faugus-run {shlex.quote(str(slug))}"
+        )
+        games.append({
+            "backend": "faugus",
+            "id": slug,
+            "name": title,
+            "slug": slug,
+            "cover": str(cover) if cover else None,
+            "run_command": run_cmd,
+        })
+    return games
+
+
+def _faugus_games_from_desktop_files(
+    active_dirs: List[Path],
+    seen_slugs: set,
+    fetch_covers: bool,
+) -> List[Dict]:
+    games: List[Dict] = []
+    apps_dir = XDG_DATA / "applications"
+    if not apps_dir.exists():
+        return games
+
+    for desktop_file in apps_dir.glob("*.desktop"):
+        try:
+            txt = desktop_file.read_text(errors="ignore")
+            if "faugus" not in txt.lower():
+                continue
+
+            cp = configparser.ConfigParser(interpolation=None)
+            cp.read_string(txt)
+            if "Desktop Entry" not in cp:
+                continue
+
+            entry = cp["Desktop Entry"]
+            title = entry.get("Name", "").strip()
+            exec_cmd = _clean_desktop_exec(entry.get("Exec", "").strip())
+            icon_val = entry.get("Icon", "").strip()
+            if not title or not exec_cmd or title.lower() == "faugus launcher":
+                continue
+
+            slug = _slugify(title)
+            if slug in seen_slugs:
+                continue
+            seen_slugs.add(slug)
+
+            cover = _find_faugus_cover(slug, title, active_dirs, fetch_covers=fetch_covers)
+            if not cover and icon_val and Path(icon_val).exists():
+                cover = Path(icon_val)
+
+            games.append({
+                "backend": "faugus",
+                "id": slug,
+                "name": title,
+                "slug": slug,
+                "cover": str(cover) if cover else None,
+                "run_command": exec_cmd,
+            })
+        except Exception:
+            continue
+    return games
+
+
+def scan_faugus(fetch_covers: bool = False) -> List[Dict]:
+    faugus_roots = [
+        (XDG_CONFIG / "faugus-launcher", False),
+        (FAUGUS_FLATPAK_CFG, True),
+    ]
+
+    games: List[Dict] = []
+    seen_slugs: set = set()
+    active_dirs = [p for p, _ in faugus_roots if p.exists()]
+
+    for root_dir, is_flatpak in faugus_roots:
+        if not root_dir.exists():
+            continue
+
+        games_json = root_dir / "games.json"
+        if games_json.exists():
+            games += _faugus_games_from_json(
+                games_json, is_flatpak, active_dirs, seen_slugs, fetch_covers
+            )
+
+        games += _faugus_games_from_desktop_files(active_dirs, seen_slugs, fetch_covers)
+
+    return sorted(games, key=lambda g: g["name"].lower())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Lutris
+# ─────────────────────────────────────────────────────────────────────────────
+
+_LUTRIS_DB_LOCATIONS: List[Path] = [
+    XDG_DATA / "lutris/pga.db",
+    XDG_DATA / "lutris/lutris.db",
+    XDG_DATA / "lutris/db.sqlite",
+    LUTRIS_FLATPAK_DATA / "pga.db",
+    LUTRIS_FLATPAK_DATA / "lutris.db",
+]
+
+
+def _find_lutris_db() -> Optional[Path]:
+    found = [p for p in _LUTRIS_DB_LOCATIONS if p.exists()]
+    if not found:
+        return None
+    return max(found, key=lambda p: p.stat().st_mtime)
+
+
+def _lutris_cover(slug: str) -> Optional[Path]:
+    candidates = [
+        XDG_DATA / "lutris/coverart" / f"{slug}.jpg",
+        XDG_DATA / "lutris/coverart" / f"{slug}.png",
+        LUTRIS_FLATPAK_DATA / "coverart" / f"{slug}.jpg",
+        LUTRIS_FLATPAK_DATA / "coverart" / f"{slug}.png",
+        XDG_CACHE / "lutris/coverart" / f"{slug}.jpg",
+    ]
+    for c in candidates:
+        if c.exists():
+            return c
+    return None
+
+
+def scan_lutris() -> List[Dict]:
+    db = _find_lutris_db()
+    if not db:
+        return []
+
+    games: List[Dict] = []
+    try:
+        conn = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        cur = conn.cursor()
+        try:
+            cur.execute("SELECT id, name, slug, runner FROM games WHERE installed=1")
+        except sqlite3.OperationalError:
+            cur.execute("SELECT id, name, slug, runner FROM games")
+
+        for row in cur.fetchall():
+            slug = row["slug"] or ""
+            name = row["name"] or ""
+            if not name:
+                continue
+            cover = _lutris_cover(slug)
+            games.append({
+                "backend": "lutris",
+                "id": row["id"],
+                "name": name,
+                "slug": slug,
+                "cover": str(cover) if cover else None,
+                "run_command": f'xdg-open "lutris:rungameid/{row["id"]}"',
+            })
+        conn.close()
+    except Exception as e:
+        _log(f"Lutris DB error: {e}")
+
+    return sorted(games, key=lambda g: g["name"].lower())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Manual (games.conf)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def scan_manual() -> List[Dict]:
+    """
+    games.conf format, one game per line:
+        Name | steam_appid_or_faugus_id | optional/path/to/cover.png
+    """
+    if not GAMES_CONF.exists():
+        return []
+
+    games: List[Dict] = []
+    for raw in GAMES_CONF.read_text().splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        parts = [p.strip() for p in line.split("|")]
+        if len(parts) < 2:
+            continue
+
+        name, appid_s = parts[0], parts[1]
+        cover_s = parts[2] if len(parts) > 2 else ""
+
+        # ── Faugus entry ──
+        if appid_s.startswith(("steam_app_faugus", "faugus")):
+            fid = appid_s.removeprefix("steam_app_")
+            cover = _user_cover(cover_s) or _custom_cover(name)
+            if cover is None:
+                for ext in COVER_EXTS:
+                    cached = COVER_CACHE / f"faugus_{fid}.{ext}"
+                    if cached.exists():
+                        cover = cached
+                        break
+
+            games.append({
+                "backend": "faugus",
+                "id": fid,
+                "name": name,
+                "slug": _slugify(name),
+                "cover": str(cover) if cover else None,
+                "run_command": f"flatpak run {FAUGUS_FLATPAK_ID} --run {shlex.quote(fid)}",
+                "_manual": True,
+            })
+            continue
+
+        # ── Steam entry ──
+        try:
+            appid = int(appid_s)
+        except ValueError:
+            continue
+        if appid <= 0:
+            continue
+
+        cover = _user_cover(cover_s) or _custom_cover(name)
+        if cover is None:
+            cached = COVER_CACHE / f"steam_{appid}.jpg"
+            if cached.exists():
+                cover = cached
+
+        games.append({
+            "backend": "steam",
+            "id": appid,
+            "name": name,
+            "slug": _slugify(name),
+            "cover": str(cover) if cover else None,
+            "run_command": f"xdg-open steam://rungameid/{appid}",
+            "_manual": True,
+        })
+
+    return games
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Catalog
+# ─────────────────────────────────────────────────────────────────────────────
+
+def build_catalog(
+    fetch_covers: bool = False,
+    include_steam: bool = True,
+    include_faugus: bool = True,
+    include_lutris: bool = True,
+    include_manual: bool = True,
+) -> List[Dict]:
+    entries: List[Dict] = []
+
+    if include_steam:
+        entries.extend(scan_steam(fetch_covers=fetch_covers))
+    if include_faugus:
+        entries.extend(scan_faugus(fetch_covers=fetch_covers))
+    if include_lutris:
+        entries.extend(scan_lutris())
+    if include_manual:
+        steam_ids = {e["id"] for e in entries if e["backend"] == "steam"}
+        for g in scan_manual():
+            if g["id"] not in steam_ids:
+                entries.append(g)
+
+    entries = [e for e in entries if e.get("name", "").strip().lower() not in HIDDEN_GAMES]
+
+    seen: set = set()
+    deduped: List[Dict] = []
+    for e in entries:
+        key = (e["backend"], e["id"])
+        if key not in seen:
+            seen.add(key)
+            deduped.append(e)
+
+    name_counts: Dict[str, int] = defaultdict(int)
+    for e in deduped:
+        name_counts[e["name"].lower()] += 1
+    for e in deduped:
+        if name_counts[e["name"].lower()] > 1:
+            e["display_name"] = f"{e['name']}  [{e['backend']}]"
+        else:
+            e["display_name"] = e["name"]
+
+    return sorted(deduped, key=lambda g: g["name"].lower())
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Terminal output
+# ─────────────────────────────────────────────────────────────────────────────
+
+class Style:
+    """ANSI styling that switches itself off for pipes and NO_COLOR."""
+
+    def __init__(self, stream=sys.stdout) -> None:
+        self.on = stream.isatty() and "NO_COLOR" not in os.environ
+
+    def _wrap(self, code: str, text: str) -> str:
+        return f"\033[{code}m{text}\033[0m" if self.on else text
+
+    def bold(self, t: str) -> str:   return self._wrap("1", t)
+    def dim(self, t: str) -> str:    return self._wrap("2", t)
+    def green(self, t: str) -> str:  return self._wrap("32", t)
+    def red(self, t: str) -> str:    return self._wrap("31", t)
+    def cyan(self, t: str) -> str:   return self._wrap("36", t)
+
+    def backend(self, name: str, width: int = 0) -> str:
+        colors = {"steam": "38;5;75", "faugus": "38;5;176", "lutris": "38;5;215"}
+        return self._wrap(colors.get(name, "37"), name.ljust(width))
+
+
+def _truncate(text: str, width: int) -> str:
+    return text if len(text) <= width else text[: width - 1] + "…"
+
+
+def print_list(catalog: List[Dict], backend_filter: Optional[str] = None) -> None:
+    st = Style()
+    entries = [e for e in catalog if not backend_filter or e["backend"] == backend_filter]
+
+    title = "Game Library" + (f" · {backend_filter}" if backend_filter else "")
+    print(f"\n  {st.bold(st.cyan('WehttamSnaps'))} {st.bold(title)}")
+
+    if not entries:
+        print(f"\n  {st.dim('No games found.')}\n")
+        return
+
+    term_w = shutil.get_terminal_size((100, 24)).columns
+    id_w = min(max(len(str(e["id"])) for e in entries), 22)
+    be_w = max(len(e["backend"]) for e in entries)
+    name_w = max(18, min(max(len(e["name"]) for e in entries), term_w - id_w - be_w - 14))
+    rule_w = name_w + be_w + id_w + 12
+
+    print(f"  {st.dim('─' * rule_w)}")
+    print(
+        "  "
+        + st.dim(f"{'GAME':<{name_w}}  {'SOURCE':<{be_w}}  {'ART':<3}  {'ID':<{id_w}}")
+    )
+    print(f"  {st.dim('─' * rule_w)}")
+
+    for e in entries:
+        art = st.green("✓") if e.get("cover") else st.red("✗")
+        print(
+            "  "
+            f"{_truncate(e['name'], name_w):<{name_w}}  "
+            f"{st.backend(e['backend'], be_w)}  "
+            f"{art}{' ' * 4}"
+            f"{st.dim(_truncate(str(e['id']), id_w))}"
+        )
+
+    print(f"  {st.dim('─' * rule_w)}")
+
+    counts = Counter(e["backend"] for e in entries)
+    with_art = sum(1 for e in entries if e.get("cover"))
+    breakdown = "  ".join(f"{st.backend(b)} {n}" for b, n in sorted(counts.items()))
+    print(f"  {st.bold(str(len(entries)))} games  {st.dim('·')}  {breakdown}")
+    print(f"  {st.dim(f'{with_art}/{len(entries)} have cover art')}\n")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# CLI
+# ─────────────────────────────────────────────────────────────────────────────
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog="game-launcher", description="WehttamSnaps Game Catalog")
+    parser.add_argument("--scan", action="store_true", help="Pre-fetch all cover art and exit")
+    parser.add_argument("--list", action="store_true", help="List all games and exit")
+    parser.add_argument("--list-steam", action="store_true", help="List Steam games only")
+    parser.add_argument("--list-faugus", action="store_true", help="List Faugus games only")
+    parser.add_argument("--list-lutris", action="store_true", help="List Lutris games only")
+    parser.add_argument("--json", action="store_true", help="Dump merged catalog as JSON")
+    parser.add_argument("--clear-cache", action="store_true", help="Clear cover art cache")
+    parser.add_argument("--no-steam", action="store_true", help="Exclude Steam games")
+    parser.add_argument("--no-faugus", action="store_true", help="Exclude Faugus games")
+    parser.add_argument("--no-lutris", action="store_true", help="Exclude Lutris games")
+    parser.add_argument("--no-manual", action="store_true", help="Exclude manual games.conf")
+    args = parser.parse_args(argv)
+
+    st = Style()
+
+    if args.clear_cache:
+        if COVER_CACHE.exists():
+            shutil.rmtree(COVER_CACHE)
+        print(st.green(f"✓ Cache cleared: {COVER_CACHE}"))
+        return 0
+
+    catalog = build_catalog(
+        fetch_covers=args.scan,
+        include_steam=not args.no_steam,
+        include_faugus=not args.no_faugus,
+        include_lutris=not args.no_lutris,
+        include_manual=not args.no_manual,
+    )
+
+    if args.scan:
+        print(st.green(f"✓ Scanned {len(catalog)} games (Steam + Faugus + Lutris)"))
+        return 0
+
+    if args.list:
+        print_list(catalog)
+        return 0
+    if args.list_steam:
+        print_list(catalog, backend_filter="steam")
+        return 0
+    if args.list_faugus:
+        print_list(catalog, backend_filter="faugus")
+        return 0
+    if args.list_lutris:
+        print_list(catalog, backend_filter="lutris")
+        return 0
+
+    if args.json:
+        clean = [{k: v for k, v in e.items() if not k.startswith("_")} for e in catalog]
+        print(json.dumps(clean, indent=2))
+        return 0
+
+    # Default: open the QuickShell UI
+    subprocess.Popen(
+        ["qs", "-c", "ws-games"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (KeyboardInterrupt, BrokenPipeError):
+        sys.exit(0)
