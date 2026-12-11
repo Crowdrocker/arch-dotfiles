@@ -72,3 +72,9 @@ arch-dotfiles/
 
 * **Primary Display (`DP-1`):** Workspaces `1` (Browsers), `2` (Terminals & Editors), `3` (Fullscreen Games), `5` (Photography & Graphics), `6` (Media & Video Editing)
 * **Secondary Display (`DP-2`):** Workspaces `4` (OBS Studio & Streaming), `7` (Comms & Webapps), `8` (Music & Audio), `9` (Files), `10` (Steam Dialogs & Modding Tools)
+
+---
+
+## Documentation & Recovery
+
+* **[Storage Layout, UUIDs & Fresh Install Recovery](docs/STORAGE_AND_RECOVERY.md)** — Drive UUID map (`LINUXDRIVE`, `GAMEDRIVE`, `EXTRA1TB`, `WettamSnapsMain`), `/var/lib/flatpak` and `~/Documents` bind-mount layout, and step-by-step Arch/Ryoku recovery instructions.
