@@ -1,6 +1,18 @@
-// Written at runtime by the display tooling: one output block per connected
-// screen, with the scale and layout autoscale resolved.
-//
-// Empty means niri uses each monitor's preferred mode at scale 1. Hand edits
-// are lost on the next hotplug; put yours in monitors_user.kdl, which loads
-// after this file.
+// Written by the display tooling from the neutral output layout: one block per
+// connected screen with its mode, scale, position, rotation and VRR resolved.
+// The provider watch temporarily enables a connected panel if every output is off.
+// niri watches this file, so a write applies live and persists to the next
+// login. Hand edits are lost on the next apply; put durable pins in
+// monitors_user.kdl, which loads after this file and wins.
+
+output "DP-1" {
+    mode "1920x1080@60"
+    scale 1
+    position x=0 y=0
+    variable-refresh-rate
+}
+output "DP-2" {
+    mode "1920x1080@60"
+    scale 1
+    position x=1920 y=0
+}
