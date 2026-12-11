@@ -60,152 +60,67 @@ window-rule {
     clip-to-geometry true
 }
 
-/- binds {
-    Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
-}
+// ── WehttamSnaps Custom Keybinds (overrides rebinds.kdl) ───────────────────
+binds {
+    // Session & Compositor
+    Super+Shift+E { spawn "ryoku-shell" "logout"; }
+    Super+Ctrl+Shift+L { spawn "ryoku-shell" "lock"; }
 
-/- binds {
-    Mod+Left                            { focus-column-left; }
-}
+    // Vim HJKL Directional Focus & Movement
+    Super+H { focus-column-left; }
+    Super+L { focus-column-right; }
+    Super+K { focus-window-up; }
+    Super+J { focus-window-down; }
+    Super+Shift+H { move-column-left; }
+    Super+Shift+L { move-column-right; }
+    Super+Shift+K { move-window-up; }
+    Super+Shift+J { move-window-down; }
 
-/- binds {
-    Mod+H                               { focus-column-left; }
-}
+    // Streamer Left-Hand Multi-Monitor Focus & Window Movement
+    Super+Alt+H { focus-monitor-left; }
+    Super+Alt+L { focus-monitor-right; }
+    Super+Alt+Shift+H { move-column-to-monitor-left; }
+    Super+Alt+Shift+L { move-column-to-monitor-right; }
 
-/- binds {
-    Mod+Right                           { focus-column-right; }
-}
+    // Workspaces 1-3 with sound-system Audio Cues
+    Super+1 { spawn-sh "niri msg action focus-workspace 1 && sound-system workspace Browser"; }
+    Super+2 { spawn-sh "niri msg action focus-workspace 2 && sound-system workspace Term"; }
+    Super+3 { spawn-sh "niri msg action focus-workspace 3 && sound-system workspace Gaming"; }
 
-/- binds {
-    Mod+L                               { focus-column-right; }
-}
+    // Core Applications & sound-system Hooks
+    Super+Return { spawn-sh "sound-system open-terminal && ghostty"; }
+    Super+Shift+Return { spawn "kitty"; }
+    Super+Alt+B { spawn-sh "sound-system launch-firefox && firefox"; }
+    Super+E { spawn "kitty" "-e" "yazi"; }
+    Super+Shift+T { spawn "kate"; }
+    Super+O { spawn "flatpak" "run" "com.obsproject.Studio"; }
+    Super+Alt+S { spawn-sh "sound-system steam-launch && steam"; }
+    Super+Alt+C { spawn "ws-control-center"; }
 
-/- binds {
-    Mod+Up                              { focus-window-up; }
-}
+    // Standalone QuickShell Game Launcher (strip Ryoku QML_IMPORT_PATH)
+    Super+Alt+G repeat=false { spawn-sh "env -u QML_IMPORT_PATH -u QML2_IMPORT_PATH qs -c ws-games"; }
 
-/- binds {
-    Mod+K                               { focus-window-up; }
-}
+    // Webapps (Super+Ctrl+T/Y/S/D)
+    Super+Ctrl+T { spawn-sh "~/.config/niri/scripts/webapp-launcher.sh twitch"; }
+    Super+Ctrl+Y { spawn-sh "~/.config/niri/scripts/webapp-launcher.sh youtube"; }
+    Super+Ctrl+S { spawn-sh "~/.config/niri/scripts/webapp-launcher.sh spotify"; }
+    Super+Ctrl+D { spawn-sh "~/.config/niri/scripts/webapp-launcher.sh discord"; }
 
-/- binds {
-    Mod+Down                            { focus-window-down; }
-}
+    // MangoHUD Controls
+    Super+Alt+M { spawn-sh "pkill -USR1 mangohud"; }
+    Super+Alt+F12 { spawn-sh "pkill -USR2 mangohud"; }
 
-/- binds {
-    Mod+J                               { focus-window-down; }
-}
+    // Media Controls
+    Super+Alt+N { spawn "playerctl" "next"; }
+    Super+Alt+P { spawn "playerctl" "previous"; }
+    Super+Shift+N { spawn "playerctl" "next"; }
+    Super+Shift+B { spawn "playerctl" "previous"; }
 
-/- binds {
-    Mod+CTRL+Home                       { move-column-to-first; }
-}
-
-/- binds {
-    Mod+CTRL+End                        { move-column-to-last; }
-}
-
-/- binds {
-    Mod+Shift+V                         { switch-focus-between-floating-and-tiling; }
-}
-
-/- binds {
-    Mod+Comma                           { consume-window-into-column; }
-}
-
-/- binds {
-    Mod+Period                          { expel-window-from-column; }
-}
-
-/- binds {
-    Mod+Shift+R                         { switch-preset-column-width-back; }
-}
-
-/- binds {
-    Mod+WheelScrollRight                { focus-column-right; }
-}
-
-/- binds {
-    Mod+WheelScrollLeft                 { focus-column-left; }
-}
-
-/- binds {
-    Mod+Shift+WheelScrollDown           { focus-column-right; }
-}
-
-/- binds {
-    Mod+Shift+WheelScrollUp             { focus-column-left; }
-}
-
-/- binds {
-    Mod+CTRL+1                          { move-column-to-workspace 1; }
-}
-
-/- binds {
-    Mod+CTRL+2                          { move-column-to-workspace 2; }
-}
-
-/- binds {
-    Mod+CTRL+3                          { move-column-to-workspace 3; }
-}
-
-/- binds {
-    Mod+CTRL+4                          { move-column-to-workspace 4; }
-}
-
-/- binds {
-    Mod+CTRL+5                          { move-column-to-workspace 5; }
-}
-
-/- binds {
-    Mod+CTRL+6                          { move-column-to-workspace 6; }
-}
-
-/- binds {
-    Mod+CTRL+7                          { move-column-to-workspace 7; }
-}
-
-/- binds {
-    Mod+CTRL+8                          { move-column-to-workspace 8; }
-}
-
-/- binds {
-    Mod+CTRL+9                          { move-column-to-workspace 9; }
-}
-
-/- binds {
-    Mod+TAB                             { focus-workspace-previous; }
-}
-
-/- binds {
-    Mod+CTRL+F                          { expand-column-to-available-width; }
-}
-
-/- binds {
-    Mod+CTRL+C                          { center-visible-columns; }
-}
-
-/- binds {
-    Mod+M                               { maximize-window-to-edges; }
-}
-
-/- binds {
-    CTRL+Shift+1                        { screenshot; }
-}
-
-/- binds {
-    CTRL+Shift+2                        { screenshot-screen; }
-}
-
-/- binds {
-    CTRL+Shift+3                        { screenshot-window; }
-}
-
-/- binds {
-    CTRL+ALT+Delete                     { quit; }
-}
-
-/- binds {
-    Mod+Shift+P                         { power-off-monitors; }
+    // Unified Instant Screenshots (ws-screenshot)
+    Print { spawn-sh "$HOME/.local/bin/ws-screenshot fullscreen"; }
+    Shift+Print { spawn-sh "$HOME/.local/bin/ws-screenshot monitor"; }
+    Ctrl+Print { spawn-sh "$HOME/.local/bin/ws-screenshot annotate"; }
+    Super+Shift+S { spawn-sh "$HOME/.local/bin/ws-screenshot region"; }
 }
 
 blur {
