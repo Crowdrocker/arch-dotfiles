@@ -13,6 +13,7 @@ set -g fish_color_redirection d7c2b9
 set -g fish_color_end cfc890
 set -g fish_color_error ffb4ab
 set -g fish_color_param f0dfd8
+set -g fish_color_option d7c2b9
 set -g fish_color_comment d7c2b9
 set -g fish_color_selection --background=703715
 set -g fish_color_operator cfc890

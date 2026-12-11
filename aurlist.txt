@@ -29,6 +29,7 @@ python-pywal
 python-tkintertools
 qogir-icon-theme-git
 qt6-avif-image-plugin
+quickshell-git
 r8125-dkms
 spicetify-cli
 spoofdpi

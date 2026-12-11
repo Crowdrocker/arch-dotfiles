@@ -338,7 +338,6 @@ qt6-quick3d
 qt6-sensors
 qt6-wayland
 qt6ct
-quickshell
 qview
 r8168-dkms
 radeontop
