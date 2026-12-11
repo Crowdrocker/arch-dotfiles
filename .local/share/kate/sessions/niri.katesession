@@ -1,0 +1,414 @@
+[Document 0]
+URL=file:///etc/nixos/configuration.nix
+
+[Document 1]
+URL=file:///etc/nixos/hardware-configuration.nix
+
+[Document 10]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/niri.katesession/Document 10
+
+[Document 11]
+URL=file:///home/wehttamsnaps/Downloads/game-launcher
+
+[Document 12]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/niri.katesession/Document 12
+
+[Document 13]
+URL=file:///home/wehttamsnaps/.config/hypr/rebinds.lua
+
+[Document 14]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/animations.lua
+
+[Document 15]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/autostart.lua
+
+[Document 16]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/binds.lua
+
+[Document 17]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/decoration.lua
+
+[Document 18]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/displays.lua
+
+[Document 19]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/env.lua
+
+[Document 2]
+URL=file:///etc/nixos/flake.lock
+
+[Document 20]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/game_mode.lua
+
+[Document 21]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/input.lua
+
+[Document 22]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/lid.lua
+
+[Document 23]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/misc.lua
+
+[Document 24]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/perf_saver.lua
+
+[Document 25]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/rebind.lua
+
+[Document 26]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/record.lua
+
+[Document 27]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/render.lua
+
+[Document 28]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/resize.lua
+
+[Document 29]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/ryoshot.lua
+
+[Document 3]
+URL=file:///etc/nixos/flake.nix
+
+[Document 30]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/touchpad.lua
+
+[Document 31]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/window_rules.lua
+
+[Document 32]
+URL=file:///etc/nixos/modules/audio.nix
+
+[Document 33]
+URL=file:///etc/nixos/modules/base.nix
+
+[Document 34]
+URL=file:///etc/nixos/modules/creative-apps.nix
+
+[Document 35]
+URL=file:///etc/nixos/modules/desktop-niri.nix
+
+[Document 36]
+URL=file:///etc/nixos/modules/desktop-umbriel.nix
+
+[Document 37]
+URL=file:///etc/nixos/modules/filesystems.nix
+
+[Document 38]
+URL=file:///etc/nixos/modules/flatpak.nix
+
+[Document 39]
+URL=file:///etc/nixos/modules/gaming.nix
+
+[Document 4]
+URL=file:///etc/nixos/ryoku.nix
+
+[Document 40]
+URL=file:///etc/nixos/modules/inir.nix
+
+[Document 41]
+URL=file:///etc/nixos/modules/ollama.nix
+
+[Document 42]
+URL=file:///etc/nixos/modules/snaps-game-deck.nix
+
+[Document 43]
+URL=file:///etc/nixos/modules/sound-system.nix
+
+[Document 44]
+URL=file:///etc/nixos/modules/Tauri.nix
+
+[Document 45]
+URL=file:///etc/nixos/modules/ws-control-center.nix
+
+[Document 46]
+URL=file:///home/wehttamsnaps/WehttamSnaps-NixOS/etc/nixos/modules/flatpak.nix
+
+[Document 47]
+URL=
+
+[Document 5]
+URL=file:///etc/nixos/modules/desktop-common.nix
+
+[Document 6]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/niri.katesession/Document 6
+
+[Document 7]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/niri.katesession/Document 7
+
+[Document 8]
+URL=file:///home/wehttamsnaps/.config/hypr/user.lua
+
+[Document 9]
+URL=file:///home/wehttamsnaps/.local/bin/game-launcher
+
+[Kate Plugins]
+bookmarksplugin=false
+cmaketoolsplugin=false
+compilerexplorer=false
+eslintplugin=false
+externaltoolsplugin=true
+formatplugin=false
+katebacktracebrowserplugin=false
+katebuildplugin=false
+katecloseexceptplugin=false
+katecolorpickerplugin=false
+katectagsplugin=false
+katefilebrowserplugin=false
+katefiletreeplugin=true
+kategdbplugin=false
+kategitblameplugin=false
+katekonsoleplugin=true
+kateprojectplugin=true
+katereplicodeplugin=false
+katesearchplugin=true
+kateshownonprintableplugin=false
+katesnippetsplugin=false
+katesqlplugin=false
+katesymbolviewerplugin=false
+katexmlcheckplugin=false
+katexmltoolsplugin=false
+keyboardmacrosplugin=false
+ktexteditorpreviewplugin=false
+latexcompletionplugin=false
+lspclientplugin=true
+openlinkplugin=false
+rainbowparens=false
+rbqlplugin=false
+tabswitcherplugin=true
+templateplugin=false
+textfilterplugin=true
+
+[MainWindow0]
+Active ViewSpace=0
+Kate-MDI-H-Splitter=200,1617,0
+Kate-MDI-Sidebar-0-Bar-0-TvList=kate_private_plugin_katefiletreeplugin,kateproject,kateprojectgit,lspclient_symbol_outline
+Kate-MDI-Sidebar-0-LastSize=200
+Kate-MDI-Sidebar-0-SectSizes=0
+Kate-MDI-Sidebar-0-Splitter=885
+Kate-MDI-Sidebar-1-Bar-0-TvList=
+Kate-MDI-Sidebar-1-LastSize=200
+Kate-MDI-Sidebar-1-SectSizes=0
+Kate-MDI-Sidebar-1-Splitter=756
+Kate-MDI-Sidebar-2-Bar-0-TvList=
+Kate-MDI-Sidebar-2-LastSize=200
+Kate-MDI-Sidebar-2-SectSizes=0
+Kate-MDI-Sidebar-2-Splitter=1822
+Kate-MDI-Sidebar-3-Bar-0-TvList=output,diagnostics,kate_plugin_katesearch,kateprojectinfo,kate_private_plugin_katekonsoleplugin
+Kate-MDI-Sidebar-3-LastSize=240
+Kate-MDI-Sidebar-3-SectSizes=0
+Kate-MDI-Sidebar-3-Splitter=1478
+Kate-MDI-Sidebar-Style=2
+Kate-MDI-Sidebar-Visible=true
+Kate-MDI-ToolView-diagnostics-Position=3
+Kate-MDI-ToolView-diagnostics-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-diagnostics-Visible=false
+Kate-MDI-ToolView-kate_plugin_katesearch-Position=3
+Kate-MDI-ToolView-kate_plugin_katesearch-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_plugin_katesearch-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Position=0
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Position=3
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Visible=false
+Kate-MDI-ToolView-kateproject-Position=0
+Kate-MDI-ToolView-kateproject-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateproject-Visible=false
+Kate-MDI-ToolView-kateprojectgit-Position=0
+Kate-MDI-ToolView-kateprojectgit-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectgit-Visible=false
+Kate-MDI-ToolView-kateprojectinfo-Position=3
+Kate-MDI-ToolView-kateprojectinfo-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectinfo-Visible=false
+Kate-MDI-ToolView-lspclient_symbol_outline-Position=0
+Kate-MDI-ToolView-lspclient_symbol_outline-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-lspclient_symbol_outline-Visible=false
+Kate-MDI-ToolView-output-Position=3
+Kate-MDI-ToolView-output-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-output-Visible=false
+Kate-MDI-V-Splitter=0,644,240
+
+[MainWindow0 Settings]
+WindowState=10
+
+[MainWindow0-Splitter 0]
+Children=MainWindow0-ViewSpace 0
+Orientation=1
+Sizes=1617
+
+[MainWindow0-ViewSpace 0]
+Active View=47
+Count=46
+Documents=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47
+View 0=0
+View 1=3
+View 10=12
+View 11=13
+View 12=14
+View 13=15
+View 14=16
+View 15=17
+View 16=18
+View 17=19
+View 18=20
+View 19=21
+View 2=4
+View 20=22
+View 21=23
+View 22=24
+View 23=25
+View 24=26
+View 25=27
+View 26=28
+View 27=29
+View 28=30
+View 29=31
+View 3=5
+View 30=32
+View 31=33
+View 32=34
+View 33=35
+View 34=36
+View 35=37
+View 36=38
+View 37=39
+View 38=40
+View 39=41
+View 4=6
+View 40=42
+View 41=43
+View 42=44
+View 43=45
+View 44=46
+View 45=47
+View 5=7
+View 6=8
+View 7=9
+View 8=10
+View 9=11
+
+[MainWindow0-ViewSpace 0 0]
+ScrollLine=31
+
+[MainWindow0-ViewSpace 0 1]
+ScrollLine=2
+
+[MainWindow0-ViewSpace 0 10]
+CursorColumn=63
+CursorLine=377
+ScrollLine=346
+
+[MainWindow0-ViewSpace 0 11]
+CursorColumn=0
+CursorLine=731
+ScrollLine=700
+
+[MainWindow0-ViewSpace 0 13]
+CursorColumn=20
+CursorLine=2
+
+[MainWindow0-ViewSpace 0 16]
+CursorColumn=85
+CursorLine=125
+ScrollLine=110
+
+[MainWindow0-ViewSpace 0 2]
+ScrollLine=30
+
+[MainWindow0-ViewSpace 0 3]
+ScrollLine=18
+
+[MainWindow0-ViewSpace 0 46]
+CursorColumn=0
+CursorLine=6
+
+[MainWindow0-ViewSpace 0 5]
+CursorColumn=9
+CursorLine=44
+ScrollLine=32
+
+[MainWindow0-ViewSpace 0 6]
+CursorColumn=0
+CursorLine=2
+
+[MainWindow0-ViewSpace 0 7]
+CursorColumn=64
+CursorLine=212
+
+[MainWindow0-ViewSpace 0 8]
+CursorColumn=0
+CursorLine=206
+ScrollLine=178
+
+[MainWindow0-ViewSpace 0 9]
+CursorColumn=0
+CursorLine=731
+ScrollLine=700
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/niri/config.d/30-window-rules.kdl]
+ScrollLine=144
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/niri/config.d/70-binds.kdl]
+CursorColumn=0
+CursorLine=176
+ScrollLine=162
+
+[Open Documents]
+Count=48
+
+[Open MainWindows]
+Count=1
+
+[Plugin:kateprojectplugin:]
+projects=
+
+[Plugin:katesearchplugin:MainWindow:0]
+BinaryFiles=false
+CurrentExcludeFilter=0
+CurrentFilter=0
+ExcludeFilters=\\0
+ExpandSearchResults=false
+Filters=\\0
+FollowSymLink=false
+HiddenFiles=false
+MatchCase=false
+Place=1
+Recursive=true
+Replaces=- ,DP-2,DP-1,include "./,//,paru --needed --noconfirm -S ,yay --needed --noconfirm -S\s
+Search=satty,screenshot,+ SHIFT + S,appid = int(appid_s),nau,yazi,ryoku,prefer-no-csd,ffmpeg,librsvg,python3,scan_faugus,CUSTOM_COVERS,EXCLUDE_RE,steam[\\\\s_]runtime,build_catalog,build_catalog(),ubisoft connect,xwayland,function,function launchGame,cmdString,programs.bash.enable = true,pkgs.fish
+SearchAsYouTypeAllProjects=true
+SearchAsYouTypeCurrentFile=true
+SearchAsYouTypeFolder=true
+SearchAsYouTypeOpenFiles=true
+SearchAsYouTypeProject=true
+SearchDiskFiles=
+SearchDiskFiless=\\0
+SizeLimit=128
+UseRegExp=false
+
+[Recent Files]
+File1[$e]=/etc/nixos/modules/snaps-game-deck.nix
+File10[$e]=$HOME/WehttamSnaps-NixOS/etc/nixos/modules/flatpak.nix
+File2[$e]=/etc/nixos/modules/sound-system.nix
+File3[$e]=/etc/nixos/modules/Tauri.nix
+File4[$e]=/etc/nixos/modules/ws-control-center.nix
+File5[$e]=/etc/nixos/configuration.nix
+File6[$e]=/etc/nixos/flake.nix
+File7[$e]=/etc/nixos/ryoku.nix
+File8[$e]=/etc/nixos/modules/desktop-common.nix
+File9[$e]=$HOME/.config/hypr/user.lua
+Name1[$e]=snaps-game-deck.nix
+Name10[$e]=flatpak.nix
+Name2[$e]=sound-system.nix
+Name3[$e]=Tauri.nix
+Name4[$e]=ws-control-center.nix
+Name5[$e]=configuration.nix
+Name6[$e]=flake.nix
+Name7[$e]=ryoku.nix
+Name8[$e]=desktop-common.nix
+Name9[$e]=user.lua

@@ -1,0 +1,64 @@
+WehttamSnaps
+*993txMk2oaBclcK
+
+
+
+ls -la /mnt/LINUXDRIVE/SteamLibrary/steamapps/common/Red Dead Redemption 2
+
+
+
+
+No Mods clean folder
+
+ls -la
+drwxr-xr-x    - wehttamsnaps  3 Dec 16:49  .
+drwxr-xr-x    - wehttamsnaps  3 Dec 16:42 ├──  12on7
+drwxr-xr-x    - wehttamsnaps  3 Dec 16:42 ├──  Redistributables
+drwxr-xr-x    - wehttamsnaps  3 Dec 16:42 ├──  x64
+.rwxr-xr-x 176k wehttamsnaps  3 Dec 16:10 ├──  amd_ags_x64.dll
+.rwxr-xr-x 4.2G wehttamsnaps  3 Dec 16:11 ├──  anim_0.rpf
+.rwxr-xr-x 3.2M wehttamsnaps  3 Dec 16:30 ├──  appdata0_update.rpf
+.rwxr-xr-x 391k wehttamsnaps  3 Dec 16:30 ├──  bink2w64.dll
+.rwxr-xr-x 8.4M wehttamsnaps  3 Dec 16:11 ├──  common_0.rpf
+.rwxr-xr-x 287M wehttamsnaps  3 Dec 16:11 ├──  data_0.rpf
+.rwxr-xr-x 1.5M wehttamsnaps  3 Dec 16:11 ├──  dxilconv7.dll
+.rwxr-xr-x 2.9M wehttamsnaps  3 Dec 16:11 ├──  ffx_fsr2_api_dx12_x64.dll
+.rwxr-xr-x 2.4M wehttamsnaps  3 Dec 16:11 ├──  ffx_fsr2_api_vk_x64.dll
+.rwxr-xr-x  51k wehttamsnaps  3 Dec 16:11 ├──  ffx_fsr2_api_x64.dll
+.rwxr-xr-x 1.0G wehttamsnaps  3 Dec 16:30 ├──  hd_0.rpf
+.rwxr-xr-x  746 wehttamsnaps  3 Dec 16:10 ├──  installscript.vdf
+.rwxr-xr-x  832 wehttamsnaps  3 Dec 16:41 ├──  installscript_sdk.vdf
+.rwxr-xr-x 345M wehttamsnaps  3 Dec 16:11 ├──  levels_0.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:28 ├──  levels_1.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:28 ├──  levels_2.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:28 ├──  levels_3.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:20 ├──  levels_4.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:22 ├──  levels_5.rpf
+.rwxr-xr-x 8.5G wehttamsnaps  3 Dec 16:25 ├──  levels_6.rpf
+.rwxr-xr-x 7.1G wehttamsnaps  3 Dec 16:26 ├──  levels_7.rpf
+.rwxr-xr-x 2.1G wehttamsnaps  3 Dec 16:27 ├──  movies_0.rpf
+.rwxr-xr-x  49k wehttamsnaps  3 Dec 16:27 ├──  NvLowLatencyVk.dll
+.rwxr-xr-x  14M wehttamsnaps  3 Dec 16:27 ├──  nvngx_dlss.dll
+.rwxr-xr-x 946k wehttamsnaps  3 Dec 16:27 ├──  oo2core_5_win64.dll
+.rwxr-xr-x 1.0G wehttamsnaps  3 Dec 16:27 ├──  packs_0.rpf
+.rwxr-xr-x 4.3G wehttamsnaps  3 Dec 16:28 ├──  packs_1.rpf
+.rwxr-xr-x 508k wehttamsnaps  3 Dec 16:30 ├──  PlayRDR2.exe
+.rwxr-xr-x  90M wehttamsnaps  3 Dec 16:30 ├──  RDR2.exe
+.rwxr-xr-x 370M wehttamsnaps  3 Dec 16:28 ├──  rowpack_0.rpf
+.rwxr-xr-x 234M wehttamsnaps  3 Dec 16:30 ├──  shaders_x64.rpf
+.rwxr-xr-x 240k wehttamsnaps  3 Dec 16:28 ├──  steam_api64.dll
+.rwxr-xr-x 3.3G wehttamsnaps  3 Dec 16:29 ├──  textures_0.rpf
+.rwxr-xr-x 3.6G wehttamsnaps  3 Dec 16:30 ├──  textures_1.rpf
+.rwxr-xr-x 1.5k wehttamsnaps  3 Dec 16:30 ├──  title.rgl
+.rwxr-xr-x 2.8G wehttamsnaps  3 Dec 16:30 ├──  update_1.rpf
+.rwxr-xr-x 152M wehttamsnaps  3 Dec 16:30 ├──  update_2.rpf
+.rwxr-xr-x 132M wehttamsnaps  3 Dec 16:30 ├──  update_3.rpf
+.rwxr-xr-x 2.0G wehttamsnaps  3 Dec 16:31 ├──  update_4.rpf
+.rw-r--r-- 631k wehttamsnaps  3 Dec 16:55 └──  vkd3d-proton.cache.write
+
+
+
+
+
+
+

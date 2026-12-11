@@ -1,0 +1,9 @@
+[KFileDialog Settings]
+Recent Files[$e]=file:///etc/nixos,file:///etc/nixos/flake.nix,file:///etc/nixos/flake.lock,file:///etc/nixos/configuration.nix,file:$HOME/Projects/Randome TS-2.txt,file:///etc/nixos/modules/sound-system.nix,file:///etc/nixos/modules/ollama.nix,file:///etc/nixos/modules/inir.nix,file:///etc/nixos/modules/gaming.nix,file:///etc/nixos/modules/flatpak.nix,file:///etc/nixos/modules/filesystems.nix,file:///etc/nixos/modules/desktop-umbriel.nix,file:///etc/nixos/modules/desktop-niri.nix,file:///etc/nixos/modules/desktop-common.nix,file:///etc/nixos/modules/creative-apps.nix
+Recent URLs[$e]=file:$HOME/,file:$HOME/.config/niri/scripts/,file:///etc/nixos/modules/,file:///etc/nixos/,file:$HOME/.local/bin/,file:$HOME/.local/share/applications/,file:$HOME/.local/,file:$HOME/.local/share/,file:$HOME/Projects/,file:$HOME/Documents/,file:///etc/
+
+[MainWindow]
+2 screens: Height=974
+2 screens: Width=1862
+RestorePositionForNextInstance=false
+State=AAAA/wAAAAD9AAAAAAAAB0YAAAOEAAAABAAAAAQAAAAIAAAACPwAAAABAAAAAgAAAAMAAAAWAG0AYQBpAG4AVABvAG8AbABCAGEAcgEAAAAA/////wAAAAAAAAAAAAAAGABoAGEAbQBiAHUAcgBnAGUAcgBCAGEAcgEAAAJm/////wAAAAAAAAAAAAAAGgBwAHIAbwBqAGUAYwB0AHAAbAB1AGcAaQBuAAAAAAD/////AAAAAAAAAAA=

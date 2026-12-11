@@ -1,0 +1,13 @@
+mkdir -p /etc/nixos/assets/snaps-game-deck/ws-games
+# Copy or move your updated game-launcher and shell.qml into place:
+# cp /home/wehttamsnaps/.local/bin/game-launcher /etc/nixos/assets/snaps-game-deck/game-launcher
+# cp /home/wehttamsnaps/.config/quickshell/ws-games/shell.qml /etc/nixos/assets/snaps-game-deck/ws-games/shell.qml
+chmod +x /etc/nixos/assets/snaps-game-deck/game-launcher
+
+
+
+# Copy your updated game-launcher script and shell.qml into place:
+sudo mkdir -p /etc/nixos/assets/snaps-game-deck/ws-games
+sudo cp /home/wehttamsnaps/.local/bin/game-launcher /etc/nixos/assets/snaps-game-deck/game-launcher
+sudo cp /home/wehttamsnaps/.config/quickshell/ws-games/shell.qml /etc/nixos/assets/snaps-game-deck/ws-games/shell.qml
+sudo chmod +x /etc/nixos/assets/snaps-game-deck/game-launcher

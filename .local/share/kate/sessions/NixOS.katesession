@@ -1,0 +1,329 @@
+[Document 0]
+URL=file:///etc/nixos/modules/audio.nix
+
+[Document 1]
+URL=file:///etc/nixos/modules/base.nix
+
+[Document 10]
+URL=file:///etc/nixos/modules/ollama.nix
+
+[Document 11]
+URL=file:///etc/nixos/modules/sound-system.nix
+
+[Document 12]
+URL=file:///etc/nixos/modules/Tauri.nix
+
+[Document 13]
+URL=file:///etc/nixos/modules/ws-control-center.nix
+
+[Document 14]
+URL=file:///etc/nixos/flake.nix
+
+[Document 15]
+URL=file:///etc/nixos/configuration.nix
+
+[Document 16]
+URL=file:///etc/nixos/flake.lock
+
+[Document 17]
+URL=file:///etc/nixos/hardware-configuration.nix
+
+[Document 18]
+URL=
+
+[Document 19]
+URL=file:///home/wehttamsnaps/.config/sway/base
+
+[Document 2]
+URL=file:///etc/nixos/modules/creative-apps.nix
+
+[Document 20]
+URL=file:///home/wehttamsnaps/.config/sway/config
+
+[Document 21]
+URL=file:///home/wehttamsnaps/.config/sway/floating
+
+[Document 22]
+URL=file:///home/wehttamsnaps/.config/sway/keybinds
+
+[Document 23]
+URL=file:///home/wehttamsnaps/.config/sway/outputs
+
+[Document 24]
+URL=file:///home/wehttamsnaps/.config/sway/workspaces
+
+[Document 25]
+URL=file:///home/wehttamsnaps/.config/sway/check_windows.sh
+
+[Document 26]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/02-visual.conf
+
+[Document 27]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/01-variables.conf
+
+[Document 28]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/03-input.conf
+
+[Document 29]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/04-output.conf
+
+[Document 3]
+URL=file:///etc/nixos/modules/desktop-common.nix
+
+[Document 30]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/05-keybinds.conf
+
+[Document 31]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/06-windows.conf
+
+[Document 32]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/07-workspaces.conf
+
+[Document 33]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/08-autostart.conf
+
+[Document 34]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/09-gaming.conf
+
+[Document 35]
+URL=file:///home/wehttamsnaps/.config/sway/config.d/10-bars.conf
+
+[Document 36]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/NixOS.katesession/Document 36
+
+[Document 37]
+URL=file:///home/wehttamsnaps/.config/hypr/modules/displays.lua
+
+[Document 4]
+URL=file:///etc/nixos/modules/desktop-niri.nix
+
+[Document 5]
+URL=file:///etc/nixos/modules/desktop-umbriel.nix
+
+[Document 6]
+URL=file:///etc/nixos/modules/filesystems.nix
+
+[Document 7]
+URL=file:///etc/nixos/modules/flatpak.nix
+
+[Document 8]
+URL=file:///etc/nixos/modules/desktop-swayfx.nix
+
+[Document 9]
+URL=file:///etc/nixos/modules/inir.nix
+
+[Kate Plugins]
+bookmarksplugin=false
+cmaketoolsplugin=false
+compilerexplorer=false
+eslintplugin=false
+externaltoolsplugin=true
+formatplugin=false
+katebacktracebrowserplugin=false
+katebuildplugin=false
+katecloseexceptplugin=false
+katecolorpickerplugin=false
+katectagsplugin=false
+katefilebrowserplugin=false
+katefiletreeplugin=true
+kategdbplugin=false
+kategitblameplugin=false
+katekonsoleplugin=true
+kateprojectplugin=true
+katereplicodeplugin=false
+katesearchplugin=true
+kateshownonprintableplugin=false
+katesnippetsplugin=false
+katesqlplugin=false
+katesymbolviewerplugin=false
+katexmlcheckplugin=false
+katexmltoolsplugin=false
+keyboardmacrosplugin=false
+ktexteditorpreviewplugin=false
+latexcompletionplugin=false
+lspclientplugin=true
+openlinkplugin=false
+rainbowparens=false
+rbqlplugin=false
+tabswitcherplugin=true
+templateplugin=false
+textfilterplugin=true
+
+[MainWindow0]
+Active ViewSpace=0
+Kate-MDI-H-Splitter=200,3547,0
+Kate-MDI-Sidebar-0-Bar-0-TvList=kate_private_plugin_katefiletreeplugin,kateproject,kateprojectgit,lspclient_symbol_outline
+Kate-MDI-Sidebar-0-LastSize=200
+Kate-MDI-Sidebar-0-SectSizes=0
+Kate-MDI-Sidebar-0-Splitter=1963
+Kate-MDI-Sidebar-1-Bar-0-TvList=
+Kate-MDI-Sidebar-1-LastSize=200
+Kate-MDI-Sidebar-1-SectSizes=0
+Kate-MDI-Sidebar-1-Splitter=865
+Kate-MDI-Sidebar-2-Bar-0-TvList=
+Kate-MDI-Sidebar-2-LastSize=200
+Kate-MDI-Sidebar-2-SectSizes=0
+Kate-MDI-Sidebar-2-Splitter=1609
+Kate-MDI-Sidebar-3-Bar-0-TvList=output,diagnostics,kate_plugin_katesearch,kateprojectinfo,kate_private_plugin_katekonsoleplugin
+Kate-MDI-Sidebar-3-LastSize=240
+Kate-MDI-Sidebar-3-SectSizes=0
+Kate-MDI-Sidebar-3-Splitter=3397
+Kate-MDI-Sidebar-Style=2
+Kate-MDI-Sidebar-Visible=true
+Kate-MDI-ToolView-diagnostics-Position=3
+Kate-MDI-ToolView-diagnostics-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-diagnostics-Visible=false
+Kate-MDI-ToolView-kate_plugin_katesearch-Position=3
+Kate-MDI-ToolView-kate_plugin_katesearch-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_plugin_katesearch-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Position=0
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Position=3
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Visible=false
+Kate-MDI-ToolView-kateproject-Position=0
+Kate-MDI-ToolView-kateproject-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateproject-Visible=false
+Kate-MDI-ToolView-kateprojectgit-Position=0
+Kate-MDI-ToolView-kateprojectgit-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectgit-Visible=false
+Kate-MDI-ToolView-kateprojectinfo-Position=3
+Kate-MDI-ToolView-kateprojectinfo-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectinfo-Visible=false
+Kate-MDI-ToolView-lspclient_symbol_outline-Position=0
+Kate-MDI-ToolView-lspclient_symbol_outline-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-lspclient_symbol_outline-Visible=false
+Kate-MDI-ToolView-output-Position=3
+Kate-MDI-ToolView-output-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-output-Visible=false
+Kate-MDI-V-Splitter=0,1722,240
+
+[MainWindow0 Settings]
+WindowState=8
+
+[MainWindow0-Splitter 0]
+Children=MainWindow0-ViewSpace 0,MainWindow0-ViewSpace 1
+Orientation=1
+Sizes=1773,1773
+
+[MainWindow0-ViewSpace 0]
+Active View=37
+Count=4
+Documents=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,36,37
+View 0=3
+View 1=15
+View 2=36
+View 3=37
+
+[MainWindow0-ViewSpace 0 12]
+CursorColumn=0
+CursorLine=4
+
+[MainWindow0-ViewSpace 0 14]
+CursorColumn=8
+CursorLine=35
+ScrollLine=12
+
+[MainWindow0-ViewSpace 0 15]
+CursorColumn=33
+CursorLine=10
+ScrollLine=3
+
+[MainWindow0-ViewSpace 0 3]
+CursorColumn=0
+CursorLine=63
+
+[MainWindow0-ViewSpace 0 36]
+CursorColumn=14
+CursorLine=67
+ScrollLine=59
+
+[MainWindow0-ViewSpace 0 4]
+CursorColumn=2
+CursorLine=3
+
+[MainWindow0-ViewSpace 0 8]
+CursorColumn=0
+CursorLine=40
+
+[MainWindow0-ViewSpace 1]
+Active View=3
+Count=2
+Documents=18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,3
+View 0=25
+View 1=3
+
+[MainWindow0-ViewSpace 1 20]
+CursorColumn=38
+CursorLine=20
+ScrollLine=2
+
+[MainWindow0-ViewSpace 1 25]
+CursorColumn=0
+CursorLine=12
+
+[MainWindow0-ViewSpace 1 3]
+CursorColumn=0
+CursorLine=63
+
+[MainWindow0-ViewSpace 1 35]
+CursorColumn=24
+CursorLine=27
+ScrollLine=15
+
+[Open Documents]
+Count=38
+
+[Open MainWindows]
+Count=1
+
+[Plugin:kateprojectplugin:]
+projects=
+
+[Plugin:katesearchplugin:MainWindow:0]
+BinaryFiles=false
+CurrentExcludeFilter=0
+CurrentFilter=0
+ExcludeFilters=\\0
+ExpandSearchResults=false
+Filters=\\0
+FollowSymLink=false
+HiddenFiles=false
+MatchCase=false
+Place=1
+Recursive=true
+Replaces=- ,DP-2,DP-1,include "./,//,paru --needed --noconfirm -S ,yay --needed --noconfirm -S\s
+Search=steam,DRI_PRIME=1,programs.niri.enable = true;,xwayland,./modules/ws-control-center.nix,Tauri.nix,nodejs,npm,librsvg,xdotool,openssl,file,wget,curl,base-devel,source ~/.bash/.bashrc,src='source ~/.bash/.bashrc,Mod+Alt+F12,DP-1,ReiEmi,Nano_Nano,tserikalio,viv,yay --needed --noconfirm -S\s
+SearchAsYouTypeAllProjects=true
+SearchAsYouTypeCurrentFile=true
+SearchAsYouTypeFolder=true
+SearchAsYouTypeOpenFiles=true
+SearchAsYouTypeProject=true
+SearchDiskFiles=
+SearchDiskFiless=\\0
+SizeLimit=128
+UseRegExp=false
+
+[Recent Files]
+File1[$e]=$HOME/.config/sway/config.d/04-output.conf
+File10[$e]=$HOME/.config/hypr/modules/displays.lua
+File2[$e]=$HOME/.config/sway/config.d/05-keybinds.conf
+File3[$e]=$HOME/.config/sway/config.d/06-windows.conf
+File4[$e]=$HOME/.config/sway/config.d/07-workspaces.conf
+File5[$e]=$HOME/.config/sway/config.d/08-autostart.conf
+File6[$e]=$HOME/.config/sway/config.d/09-gaming.conf
+File7[$e]=$HOME/.config/sway/config.d/10-bars.conf
+File8[$e]=$HOME/.config/sway/noctalia
+File9[$e]=/etc/nixos/modules/desktop-common.nix
+Name1[$e]=04-output.conf
+Name10[$e]=displays.lua
+Name2[$e]=05-keybinds.conf
+Name3[$e]=06-windows.conf
+Name4[$e]=07-workspaces.conf
+Name5[$e]=08-autostart.conf
+Name6[$e]=09-gaming.conf
+Name7[$e]=10-bars.conf
+Name8[$e]=noctalia
+Name9[$e]=desktop-common.nix

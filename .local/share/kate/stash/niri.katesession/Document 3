@@ -1,0 +1,15 @@
+could you make detailed Text and Symbol Separator Samples with prefix's for OBS Studio. I'm starting out on twitch and would like some so i know where everything is and switch between them. As well as useful keybinds. i'm on NixOS linux btw. I user Niri as a Main and Noctalia Ubriel as a secondary. What are the optimal OBS VA-API encoder settings for an AMD Radeon RX 580 on Arch Linux?. How do I separate game audio, Discord, and desktop audio in OBS using PipeWire? What are the best PipeWire and OBS audio filters for background noise removal on Linux? how can i make my own animated logo or custom stinger? How do i add StreamLabs or streamelements overlays and chat box? is there a why to make a custom dock for chat and stream information? Generate an actual animated WS stinger (render frames → transparent WebM) so you have a ready-to-import transition instead of just the recipe.
+
+┌───────────────── Hardware Flex ─────────────────┐
+  ➤  AMD Ryzen 5 9600X (12) @ 5.49 GHz
+󰾲  ➤  AMD Radeon RX 7600 [Discrete]
+󰍹  ➤  1920x1080 in 28", 60 Hz [External]
+󰍹  ➤  1920x1080 in 32", 60 Hz [External]
+├───────────────── Software Flex ─────────────────┤
+Edit your scene cards (the BRB/Offline/Ending still say @yourname placeholders) to read @wehttamsnaps and lock in the purple→cyan gradient consistently across all six.
+
+Turn the WS logo into a transparent PNG overlay sized for your cam.png frame so it sits cleanly on the Live scene.
+
+Write a shell scene-switcher script using obs-websocket that fires the section-4 terminal banners. As i said before I like the components of KDE such as Dolphin, konsole, kate, etc. But like the feel of the tiling workflow like sway but if think there is something better than sway let me know
+
+Flatpak OBS Studio

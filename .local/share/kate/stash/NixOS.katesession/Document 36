@@ -1,0 +1,90 @@
+y.
+Skipping "/boot/EFI/BOOT/BOOTX64.EFI", same boot loader version in place already.
+❯ nix run github:Ryoku-dev/Ryoku-on-NixOS/main#install
+@@RYOKU_STEP validate
+
+Validating existing NixOS host...
+
+Ryoku NixOS installer
+────────────────────────────────────────
+Flake   /etc/nixos
+Host    Snapspc
+Source  github:Ryoku-dev/Ryoku-on-NixOS/main
+WM      hyprland
+Browser firefox
+Shell   fish
+Apps    prompt,bash-edit,fastfetch,yazi,cli-tools,git-tools,pavucontrol,songrec,openrgb,upscale,localsend,gamescope,gamemode,mangohud,vm,docker,flatpak,go,pytools,mise
+
+Proposed flake.nix changes:
+--- /etc/nixos/flake.nix        2026-11-29 12:30:32.126541037 -0600
++++ /tmp/tmp.zJC7GinQ7I/flake.nix       2026-12-04 21:09:21.425940801 -0600
+@@ -2,6 +2,9 @@
+   description = "Snapspc NixOS Configuration";
+
+   inputs = {
++    ryoku = {
++      url = "github:Ryoku-dev/Ryoku-on-NixOS/main";
++    };
+     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
+     umbriel.url = "github:noctalia-dev/umbriel/cachix";
+@@ -22,7 +25,7 @@
+     };
+   };
+
+-  outputs = { self, nixpkgs, umbriel, inir, luciole, ... }@inputs: {
++  outputs = { ryoku, self, nixpkgs, umbriel, inir, luciole, ... }@inputs: {
+     nixosConfigurations.Snapspc = nixpkgs.lib.nixosSystem {
+       system = "x86_64-linux";
+       specialArgs = {
+@@ -31,6 +34,8 @@
+         hostName = "Snapspc";
+       };
+       modules = [
++        ryoku.nixosModules.default
++        ./ryoku.nix
+         ./configuration.nix
+         ./modules/ollama.nix
+         ./modules/ws-control-center.nix
+
+Proposed ryoku.nix:
+# Managed by ryoku-install.
+{ ... }:
+
+{
+  programs.ryoku = {
+enable = true;
+binaryCache.enable = true;
+defaultCompositor = "hyprland";
+browser = "firefox";
+shell = "fish";
+optionalApps = [
+      "prompt"
+      "bash-edit"
+      "fastfetch"
+      "yazi"
+      "cli-tools"
+      "git-tools"
+      "pavucontrol"
+      "songrec"
+      "openrgb"
+      "upscale"
+      "localsend"
+      "gamescope"
+      "gamemode"
+      "mangohud"
+      "vm"
+      "docker"
+      "flatpak"
+      "go"
+      "pytools"
+      "mise"
+];
+  };
+}
+@@RYOKU_STEP prepare
+@@RYOKU_STEP lock
+
+Updating flake lock...
+warning: updating lock file "/etc/nixos/flake.lock":
+• Added input 'ryoku':

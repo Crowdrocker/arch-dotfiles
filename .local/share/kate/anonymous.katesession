@@ -1,0 +1,351 @@
+[Document 0]
+URL=
+
+[Document 1]
+URL=file:///mnt/LINUXDRIVE/github/arch-dotfiles/system/etc/pacman.d/hooks/pkglist.hook
+
+[Document 10]
+URL=file:///home/wehttamsnaps/.config/niri/config.d/80-layer-rules.kdl
+
+[Document 11]
+URL=file:///home/wehttamsnaps/.config/niri/config.d/90-user-extra.kdl
+
+[Document 12]
+URL=file:///home/wehttamsnaps/.config/niri/lid.kdl
+
+[Document 13]
+URL=file:///home/wehttamsnaps/.config/niri/monitors.kdl
+
+[Document 14]
+URL=file:///home/wehttamsnaps/.config/niri/monitors_user.kdl
+
+[Document 15]
+URL=file:///home/wehttamsnaps/.config/niri/niri-portals.conf
+
+[Document 16]
+URL=file:///home/wehttamsnaps/.config/niri/rebinds.kdl
+
+[Document 17]
+URL=file:///home/wehttamsnaps/.config/niri/settings.kdl
+
+[Document 18]
+URL=file:///home/wehttamsnaps/.config/niri/user.kdl
+
+[Document 19]
+URL=file:///home/wehttamsnaps/.config/hypr/monitors.lua
+
+[Document 2]
+URL=file:///mnt/LINUXDRIVE/github/arch-dotfiles/install.sh
+
+[Document 20]
+URL=file:///home/wehttamsnaps/.config/hypr/user.lua
+
+[Document 21]
+URL=file:///home/wehttamsnaps/.config/hypr/hyprland.lua
+
+[Document 22]
+URL=file:///home/wehttamsnaps/.config/hypr/keyboard.lua
+
+[Document 23]
+URL=file:///home/wehttamsnaps/.config/hypr/rebinds.lua
+
+[Document 24]
+URL=file:///home/wehttamsnaps/.config/hypr/settings.lua
+
+[Document 25]
+URL=file:///home/wehttamsnaps/.config/hypr/settings_window.lua
+
+[Document 3]
+URL=
+
+[Document 4]
+URL=file:///mnt/LINUXDRIVE/github/arch-dotfiles/stow/hypr/.config/hypr/user.lua
+
+[Document 5]
+URL=file:///mnt/LINUXDRIVE/github/arch-dotfiles/README.md
+
+[Document 6]
+URL=file:///mnt/LINUXDRIVE/github/arch-dotfiles/docs/STORAGE_AND_RECOVERY.md
+
+[Document 7]
+URL=file:///home/wehttamsnaps/.config/niri/config.d/50-startup.kdl
+
+[Document 8]
+URL=file:///home/wehttamsnaps/.config/niri/config.d/60-animations.kdl
+
+[Document 9]
+URL=file:///home/wehttamsnaps/.config/niri/config.d/70-binds.kdl
+
+[Kate Plugins]
+bookmarksplugin=false
+cmaketoolsplugin=false
+compilerexplorer=false
+eslintplugin=false
+externaltoolsplugin=true
+formatplugin=false
+katebacktracebrowserplugin=false
+katebuildplugin=false
+katecloseexceptplugin=false
+katecolorpickerplugin=false
+katectagsplugin=false
+katefilebrowserplugin=false
+katefiletreeplugin=true
+kategdbplugin=false
+kategitblameplugin=false
+katekonsoleplugin=true
+kateprojectplugin=true
+katereplicodeplugin=false
+katesearchplugin=true
+kateshownonprintableplugin=false
+katesnippetsplugin=false
+katesqlplugin=false
+katesymbolviewerplugin=false
+katexmlcheckplugin=false
+katexmltoolsplugin=false
+keyboardmacrosplugin=false
+ktexteditorpreviewplugin=false
+latexcompletionplugin=false
+lspclientplugin=true
+openlinkplugin=false
+rainbowparens=false
+rbqlplugin=false
+tabswitcherplugin=true
+templateplugin=false
+textfilterplugin=true
+
+[MainWindow0]
+Active ViewSpace=0
+Kate-MDI-H-Splitter=0,1818,0
+Kate-MDI-Sidebar-0-Bar-0-TvList=kate_private_plugin_katefiletreeplugin,kateproject,kateprojectgit,lspclient_symbol_outline
+Kate-MDI-Sidebar-0-LastSize=200
+Kate-MDI-Sidebar-0-SectSizes=0
+Kate-MDI-Sidebar-0-Splitter=877
+Kate-MDI-Sidebar-1-Bar-0-TvList=
+Kate-MDI-Sidebar-1-LastSize=200
+Kate-MDI-Sidebar-1-SectSizes=0
+Kate-MDI-Sidebar-1-Splitter=875
+Kate-MDI-Sidebar-2-Bar-0-TvList=
+Kate-MDI-Sidebar-2-LastSize=200
+Kate-MDI-Sidebar-2-SectSizes=0
+Kate-MDI-Sidebar-2-Splitter=1818
+Kate-MDI-Sidebar-3-Bar-0-TvList=output,diagnostics,kate_plugin_katesearch,kateprojectinfo,kate_private_plugin_katekonsoleplugin
+Kate-MDI-Sidebar-3-LastSize=240
+Kate-MDI-Sidebar-3-SectSizes=0
+Kate-MDI-Sidebar-3-Splitter=1459
+Kate-MDI-Sidebar-Style=2
+Kate-MDI-Sidebar-Visible=true
+Kate-MDI-ToolView-diagnostics-Position=3
+Kate-MDI-ToolView-diagnostics-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-diagnostics-Visible=false
+Kate-MDI-ToolView-kate_plugin_katesearch-Position=3
+Kate-MDI-ToolView-kate_plugin_katesearch-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_plugin_katesearch-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Position=0
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Visible=false
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Position=3
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Visible=false
+Kate-MDI-ToolView-kateproject-Position=0
+Kate-MDI-ToolView-kateproject-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateproject-Visible=false
+Kate-MDI-ToolView-kateprojectgit-Position=0
+Kate-MDI-ToolView-kateprojectgit-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectgit-Visible=false
+Kate-MDI-ToolView-kateprojectinfo-Position=3
+Kate-MDI-ToolView-kateprojectinfo-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectinfo-Visible=false
+Kate-MDI-ToolView-lspclient_symbol_outline-Position=0
+Kate-MDI-ToolView-lspclient_symbol_outline-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-lspclient_symbol_outline-Visible=false
+Kate-MDI-ToolView-output-Position=3
+Kate-MDI-ToolView-output-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-output-Visible=false
+Kate-MDI-V-Splitter=0,636,240
+
+[MainWindow0 Settings]
+WindowState=10
+
+[MainWindow0-Splitter 0]
+Children=MainWindow0-ViewSpace 0
+Orientation=1
+Sizes=1818
+
+[MainWindow0-ViewSpace 0]
+Active View=6
+Count=7
+Documents=0,1,2,3,4,5,6
+View 0=0
+View 1=1
+View 10=10
+View 11=11
+View 12=12
+View 13=13
+View 14=14
+View 15=15
+View 16=16
+View 17=17
+View 18=18
+View 19=19
+View 2=2
+View 20=20
+View 21=21
+View 22=22
+View 23=23
+View 24=24
+View 25=25
+View 3=3
+View 4=4
+View 5=5
+View 6=6
+View 7=19
+View 8=20
+View 9=9
+
+[MainWindow0-ViewSpace 0 1]
+CursorColumn=358
+CursorLine=9
+
+[MainWindow0-ViewSpace 0 11]
+CursorColumn=0
+CursorLine=3
+
+[MainWindow0-ViewSpace 0 19]
+CursorColumn=0
+CursorLine=13
+
+[MainWindow0-ViewSpace 0 2]
+CursorColumn=54
+CursorLine=114
+ScrollLine=83
+
+[MainWindow0-ViewSpace 0 20]
+ScrollLine=69
+
+[MainWindow0-ViewSpace 0 4]
+CursorColumn=79
+CursorLine=202
+ScrollLine=186
+
+[MainWindow0-ViewSpace 0 5]
+CursorColumn=168
+CursorLine=73
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/hypr/monitors_user.lua.example]
+CursorColumn=40
+CursorLine=10
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/niri/config.d/10-input-and-cursor.kdl]
+CursorColumn=0
+CursorLine=90
+ScrollLine=30
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/niri/config.d/90-user-extra.kdl]
+CursorColumn=0
+CursorLine=3
+
+[MainWindow0-ViewSpace 0 file:///mnt/LINUXDRIVE/github/arch-dotfiles/install.sh]
+CursorColumn=0
+CursorLine=52
+ScrollLine=21
+
+[MainWindow0-ViewSpace 0 file:///mnt/LINUXDRIVE/github/arch-dotfiles/stow/system/etc/pacman.d/hooks/pkglist.hook]
+CursorColumn=12
+CursorLine=6
+
+[MainWindow0-ViewSpace 0 file:///mnt/LINUXDRIVE/github/arch-dotfiles/system/aurlist.txt]
+CursorColumn=11
+CursorLine=4
+
+[MainWindow0-ViewSpace 1]
+Active View=2
+Count=1
+Documents=2
+View 0=2
+View 1=8
+View 10=17
+View 11=18
+View 2=9
+View 3=10
+View 4=11
+View 5=12
+View 6=13
+View 7=14
+View 8=15
+View 9=16
+
+[MainWindow0-ViewSpace 1 13]
+CursorColumn=8
+CursorLine=10
+
+[MainWindow0-ViewSpace 1 14]
+CursorColumn=0
+CursorLine=3
+
+[MainWindow0-ViewSpace 1 16]
+CursorColumn=0
+CursorLine=34
+
+[MainWindow0-ViewSpace 1 17]
+CursorColumn=36
+CursorLine=130
+ScrollLine=120
+
+[MainWindow0-ViewSpace 1 18]
+CursorColumn=12
+CursorLine=5
+
+[Open Documents]
+Count=7
+
+[Open MainWindows]
+Count=1
+
+[Plugin:kateprojectplugin:]
+projects=
+
+[Plugin:katesearchplugin:MainWindow:0]
+BinaryFiles=false
+CurrentExcludeFilter=0
+CurrentFilter=0
+ExcludeFilters=\\0
+ExpandSearchResults=false
+Filters=\\0
+FollowSymLink=false
+HiddenFiles=false
+MatchCase=false
+Place=0
+Recursive=true
+Replaces=I,my,firefox,- ,DP-2,DP-1,include "./,//,paru --needed --noconfirm -S ,yay --needed --noconfirm -S\s
+Search=you,Keybindings,00000000,rm,del,SHIFT + S,+ E,+ Return,nodejs,npm,librsvg,xdotool,openssl,file,wget,curl,base-devel,source ~/.bash/.bashrc,src='source ~/.bash/.bashrc,Mod+Alt+F12,DP-1,ReiEmi,Nano_Nano,tserikalio
+SearchAsYouTypeAllProjects=true
+SearchAsYouTypeCurrentFile=true
+SearchAsYouTypeFolder=true
+SearchAsYouTypeOpenFiles=true
+SearchAsYouTypeProject=true
+SearchDiskFiles=
+SearchDiskFiless=\\0
+SizeLimit=128
+UseRegExp=false
+
+[Recent Files]
+File1[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/flatpak.txt
+File10[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/docs/STORAGE_AND_RECOVERY.md
+File2[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/stow/system/etc/pacman.d/hooks/pkglist.hook
+File3[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/system/flatpak.txt
+File4[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/system/aurlist.txt
+File5[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/system/pkglist.txt
+File6[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/system/etc/pacman.d/hooks/pkglist.hook
+File7[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/stow/hypr/.config/hypr/user.lua
+File8[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/README.md
+File9[$e]=/mnt/LINUXDRIVE/github/arch-dotfiles/install.sh
+Name1[$e]=flatpak.txt
+Name10[$e]=STORAGE_AND_RECOVERY.md
+Name2[$e]=pkglist.hook
+Name3[$e]=flatpak.txt
+Name4[$e]=aurlist.txt
+Name5[$e]=pkglist.txt
+Name6[$e]=pkglist.hook
+Name7[$e]=user.lua
+Name8[$e]=README.md
+Name9[$e]=install.sh

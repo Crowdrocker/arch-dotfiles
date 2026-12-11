@@ -1,0 +1,251 @@
+[Document 0]
+URL=file:///mnt/GAMEDRIVE/MY-NOTES/STEAMLAUNCH
+
+[Document 1]
+URL=file:///mnt/GAMEDRIVE/MY-NOTES/Steam Lauch Options
+
+[Document 10]
+URL=
+
+[Document 11]
+URL=file:///home/wehttamsnaps/Projects/Randome TS-2.txt
+
+[Document 12]
+URL=file:///home/wehttamsnaps/Projects/Randome TS.txt
+
+[Document 13]
+URL=file:///mnt/GAMEDRIVE/MY-NOTES/sordum files/Optimize Packs/MyScripts/gamescope-run.sh
+
+[Document 14]
+URL=file:///home/wehttamsnaps/.config/wehttamsnaps/games.conf
+
+[Document 2]
+URL=
+
+[Document 3]
+URL=
+
+[Document 4]
+URL=
+
+[Document 5]
+URL=file:///mnt/GAMEDRIVE/MY-NOTES/store passwords, notes
+
+[Document 6]
+URL=file:///mnt/WettamSnapsMain/11111111111111111
+
+[Document 7]
+URL=
+stashedFile=/home/wehttamsnaps/.local/share/kate/stash/FUN.katesession/Document 7
+
+[Document 8]
+URL=
+
+[Document 9]
+URL=
+
+[Kate Plugins]
+bookmarksplugin=false
+cmaketoolsplugin=false
+compilerexplorer=false
+eslintplugin=false
+externaltoolsplugin=true
+formatplugin=false
+katebacktracebrowserplugin=false
+katebuildplugin=false
+katecloseexceptplugin=false
+katecolorpickerplugin=false
+katectagsplugin=false
+katefilebrowserplugin=false
+katefiletreeplugin=true
+kategdbplugin=false
+kategitblameplugin=false
+katekonsoleplugin=true
+kateprojectplugin=true
+katereplicodeplugin=false
+katesearchplugin=true
+kateshownonprintableplugin=false
+katesnippetsplugin=false
+katesqlplugin=false
+katesymbolviewerplugin=false
+katexmlcheckplugin=false
+katexmltoolsplugin=false
+keyboardmacrosplugin=false
+ktexteditorpreviewplugin=false
+latexcompletionplugin=false
+lspclientplugin=true
+openlinkplugin=false
+rainbowparens=false
+rbqlplugin=false
+tabswitcherplugin=true
+templateplugin=false
+textfilterplugin=true
+
+[MainWindow0]
+Active ViewSpace=0
+Kate-MDI-H-Splitter=200,1609,0
+Kate-MDI-Sidebar-0-Bar-0-TvList=kate_private_plugin_katefiletreeplugin,kateproject,kateprojectgit,lspclient_symbol_outline
+Kate-MDI-Sidebar-0-LastSize=200
+Kate-MDI-Sidebar-0-SectSizes=0
+Kate-MDI-Sidebar-0-Splitter=865
+Kate-MDI-Sidebar-1-Bar-0-TvList=
+Kate-MDI-Sidebar-1-LastSize=200
+Kate-MDI-Sidebar-1-SectSizes=0
+Kate-MDI-Sidebar-1-Splitter=865
+Kate-MDI-Sidebar-2-Bar-0-TvList=
+Kate-MDI-Sidebar-2-LastSize=200
+Kate-MDI-Sidebar-2-SectSizes=0
+Kate-MDI-Sidebar-2-Splitter=1609
+Kate-MDI-Sidebar-3-Bar-0-TvList=output,diagnostics,kate_plugin_katesearch,kateprojectinfo,kate_private_plugin_katekonsoleplugin
+Kate-MDI-Sidebar-3-LastSize=240
+Kate-MDI-Sidebar-3-SectSizes=0
+Kate-MDI-Sidebar-3-Splitter=1468
+Kate-MDI-Sidebar-Style=2
+Kate-MDI-Sidebar-Visible=true
+Kate-MDI-ToolView-diagnostics-Position=3
+Kate-MDI-ToolView-diagnostics-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-diagnostics-Visible=false
+Kate-MDI-ToolView-kate_plugin_katesearch-Position=3
+Kate-MDI-ToolView-kate_plugin_katesearch-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_plugin_katesearch-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Position=0
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Position=3
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Visible=false
+Kate-MDI-ToolView-kateproject-Position=0
+Kate-MDI-ToolView-kateproject-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateproject-Visible=false
+Kate-MDI-ToolView-kateprojectgit-Position=0
+Kate-MDI-ToolView-kateprojectgit-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectgit-Visible=false
+Kate-MDI-ToolView-kateprojectinfo-Position=3
+Kate-MDI-ToolView-kateprojectinfo-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectinfo-Visible=false
+Kate-MDI-ToolView-lspclient_symbol_outline-Position=0
+Kate-MDI-ToolView-lspclient_symbol_outline-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-lspclient_symbol_outline-Visible=false
+Kate-MDI-ToolView-output-Position=3
+Kate-MDI-ToolView-output-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-output-Visible=false
+Kate-MDI-V-Splitter=0,624,240
+
+[MainWindow0 Settings]
+WindowState=8
+
+[MainWindow0-Splitter 0]
+Children=MainWindow0-ViewSpace 0,MainWindow0-ViewSpace 1
+Orientation=1
+Sizes=807,801
+
+[MainWindow0-ViewSpace 0]
+Active View=12
+Count=1
+Documents=0,1,2,5,7,8,10,4,3,11,12
+View 0=12
+View 1=1
+View 2=5
+View 3=12
+View 4=13
+View 5=14
+
+[MainWindow0-ViewSpace 0 0]
+ScrollLine=90
+
+[MainWindow0-ViewSpace 0 10]
+CursorColumn=21
+CursorLine=25
+
+[MainWindow0-ViewSpace 0 11]
+CursorColumn=6
+CursorLine=172
+ScrollLine=147
+
+[MainWindow0-ViewSpace 0 12]
+CursorColumn=6
+CursorLine=172
+ScrollLine=147
+
+[MainWindow0-ViewSpace 0 14]
+CursorColumn=42
+CursorLine=4
+
+[MainWindow0-ViewSpace 0 2]
+CursorColumn=0
+CursorLine=2
+
+[MainWindow0-ViewSpace 0 5]
+CursorColumn=0
+CursorLine=82
+ScrollLine=62
+
+[MainWindow0-ViewSpace 0 file:///home/wehttamsnaps/.config/wehttamsnaps/games.conf]
+CursorColumn=42
+CursorLine=4
+
+[MainWindow0-ViewSpace 1]
+Active View=6
+Count=1
+Documents=6
+View 0=6
+
+[MainWindow0-ViewSpace 1 6]
+CursorColumn=25
+CursorLine=131
+ScrollLine=126
+
+[Open Documents]
+Count=13
+
+[Open MainWindows]
+Count=1
+
+[Plugin:kateprojectplugin:]
+projects=
+
+[Plugin:katesearchplugin:MainWindow:0]
+BinaryFiles=false
+CurrentExcludeFilter=0
+CurrentFilter=0
+ExcludeFilters=\\0
+ExpandSearchResults=false
+Filters=\\0
+FollowSymLink=false
+HiddenFiles=false
+MatchCase=false
+Place=0
+Recursive=true
+Replaces=DP-2,DP-1,include "./,//,paru --needed --noconfirm -S ,yay --needed --noconfirm -S\s
+Search=Mod+Alt+F12,DP-1,ReiEmi,Nano_Nano,tserikalio,viv,yay --needed --noconfirm -S ,   \s
+SearchAsYouTypeAllProjects=true
+SearchAsYouTypeCurrentFile=true
+SearchAsYouTypeFolder=true
+SearchAsYouTypeOpenFiles=true
+SearchAsYouTypeProject=true
+SearchDiskFiles=
+SearchDiskFiless=\\0
+SizeLimit=128
+UseRegExp=false
+
+[Recent Files]
+File1[$e]=$HOME/.config/MangoHud/MangoHud.conf
+File10[$e]=$HOME/.config/wehttamsnaps/games.conf
+File2[$e]=$HOME/.zsh/alias.zsh
+File3[$e]=/mnt/512GB/WEHTTAMSNAPS SYSTEM REFS & CHEATSHEET.md
+File4[$e]=$HOME/.local/share/inir/plugins/fastfetch/choices.sh
+File5[$e]=$HOME/.config/niri/config.d/70-binds.kdl
+File6[$e]=$HOME/.config/niri/scripts/mangohud-style.sh
+File7[$e]=$HOME/Projects/Randome TS-2.txt
+File8[$e]=$HOME/Projects/Randome TS.txt
+File9[$e]=/mnt/GAMEDRIVE/MY-NOTES/sordum files/Optimize Packs/MyScripts/gamescope-run.sh
+Name1[$e]=MangoHud.conf
+Name10[$e]=games.conf
+Name2[$e]=alias.zsh
+Name3[$e]=WEHTTAMSNAPS SYSTEM REFS & CHEATSHEET.md
+Name4[$e]=choices.sh
+Name5[$e]=70-binds.kdl
+Name6[$e]=mangohud-style.sh
+Name7[$e]=Randome TS-2.txt
+Name8[$e]=Randome TS.txt
+Name9[$e]=gamescope-run.sh

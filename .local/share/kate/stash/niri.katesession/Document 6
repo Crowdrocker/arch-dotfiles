@@ -1,0 +1,4 @@
+rebind.lua:20 hl.bind: failed to parse key string: UnKnown keysym:"WheelScrollUp"
+rebind.lua:20 hl.bind: failed to parse key string: UnKnown keysym:"WheelScrollDown"
+settings.lua:5 error setting 'decoration.shadow.color':invalid color"rdb(0007)"
+require("user"):/home/wehttamsnaps/.config/hypr/user.lua:45:attempt to call a nil value (field"workspace")

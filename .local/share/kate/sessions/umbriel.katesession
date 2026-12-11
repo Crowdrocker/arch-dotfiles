@@ -1,0 +1,251 @@
+[Document 0]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/40-environment.toml
+
+[Document 1]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/30-window-rules.toml
+
+[Document 10]
+URL=file:///home/wehttamsnaps/.config/rofi/themes/wehttamsnaps.rasi
+
+[Document 11]
+URL=file:///home/wehttamsnaps/.config/rofi/themes/wehttamsnaps-games.rasi
+
+[Document 12]
+URL=file:///home/wehttamsnaps/.config/rofi/assets/wehttamsnaps-games.rasi
+
+[Document 13]
+URL=file:///home/wehttamsnaps/.config/quickshell/ws-games/shell.qml
+
+[Document 14]
+URL=file:///home/wehttamsnaps/.local/bin/game-launcher
+
+[Document 15]
+URL=file:///home/wehttamsnaps/.config/wehttamsnaps/games.conf
+
+[Document 16]
+URL=file:///home/wehttamsnaps/.config/wehttamsnaps/games.conf
+
+[Document 2]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/80-layer-rules.toml
+
+[Document 3]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/10-input.toml
+
+[Document 4]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/60-from-niri.toml
+
+[Document 5]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/95-settings.toml
+
+[Document 6]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/90-user-extra.toml
+
+[Document 7]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/50-startup.toml
+
+[Document 8]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/70-binds.toml
+
+[Document 9]
+URL=file:///home/wehttamsnaps/.config/umbriel/config.d/20-layout.toml
+
+[Kate Plugins]
+bookmarksplugin=false
+cmaketoolsplugin=false
+compilerexplorer=false
+eslintplugin=false
+externaltoolsplugin=true
+formatplugin=false
+katebacktracebrowserplugin=false
+katebuildplugin=false
+katecloseexceptplugin=false
+katecolorpickerplugin=false
+katectagsplugin=false
+katefilebrowserplugin=false
+katefiletreeplugin=true
+kategdbplugin=false
+kategitblameplugin=false
+katekonsoleplugin=true
+kateprojectplugin=true
+katereplicodeplugin=false
+katesearchplugin=true
+kateshownonprintableplugin=false
+katesnippetsplugin=false
+katesqlplugin=false
+katesymbolviewerplugin=false
+katexmlcheckplugin=false
+katexmltoolsplugin=false
+keyboardmacrosplugin=false
+ktexteditorpreviewplugin=false
+latexcompletionplugin=false
+lspclientplugin=true
+openlinkplugin=false
+rainbowparens=false
+rbqlplugin=false
+tabswitcherplugin=true
+templateplugin=false
+textfilterplugin=true
+
+[MainWindow0]
+Active ViewSpace=0
+Kate-MDI-H-Splitter=200,1617,0
+Kate-MDI-Sidebar-0-Bar-0-TvList=kate_private_plugin_katefiletreeplugin,kateproject,kateprojectgit,lspclient_symbol_outline
+Kate-MDI-Sidebar-0-LastSize=200
+Kate-MDI-Sidebar-0-SectSizes=0
+Kate-MDI-Sidebar-0-Splitter=873
+Kate-MDI-Sidebar-1-Bar-0-TvList=
+Kate-MDI-Sidebar-1-LastSize=200
+Kate-MDI-Sidebar-1-SectSizes=0
+Kate-MDI-Sidebar-1-Splitter=873
+Kate-MDI-Sidebar-2-Bar-0-TvList=
+Kate-MDI-Sidebar-2-LastSize=200
+Kate-MDI-Sidebar-2-SectSizes=0
+Kate-MDI-Sidebar-2-Splitter=1818
+Kate-MDI-Sidebar-3-Bar-0-TvList=output,diagnostics,kate_plugin_katesearch,kateprojectinfo,kate_private_plugin_katekonsoleplugin
+Kate-MDI-Sidebar-3-LastSize=240
+Kate-MDI-Sidebar-3-SectSizes=0
+Kate-MDI-Sidebar-3-Splitter=1458
+Kate-MDI-Sidebar-Style=2
+Kate-MDI-Sidebar-Visible=true
+Kate-MDI-ToolView-diagnostics-Position=3
+Kate-MDI-ToolView-diagnostics-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-diagnostics-Visible=false
+Kate-MDI-ToolView-kate_plugin_katesearch-Position=3
+Kate-MDI-ToolView-kate_plugin_katesearch-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_plugin_katesearch-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Position=0
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katefiletreeplugin-Visible=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Position=3
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kate_private_plugin_katekonsoleplugin-Visible=false
+Kate-MDI-ToolView-kateproject-Position=0
+Kate-MDI-ToolView-kateproject-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateproject-Visible=false
+Kate-MDI-ToolView-kateprojectgit-Position=0
+Kate-MDI-ToolView-kateprojectgit-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectgit-Visible=false
+Kate-MDI-ToolView-kateprojectinfo-Position=3
+Kate-MDI-ToolView-kateprojectinfo-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-kateprojectinfo-Visible=false
+Kate-MDI-ToolView-lspclient_symbol_outline-Position=0
+Kate-MDI-ToolView-lspclient_symbol_outline-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-lspclient_symbol_outline-Visible=false
+Kate-MDI-ToolView-output-Position=3
+Kate-MDI-ToolView-output-Show-Button-In-Sidebar=true
+Kate-MDI-ToolView-output-Visible=false
+Kate-MDI-V-Splitter=0,632,240
+
+[MainWindow0 Settings]
+WindowState=10
+
+[MainWindow0-Splitter 0]
+Children=MainWindow0-ViewSpace 0
+Orientation=1
+Sizes=1617
+
+[MainWindow0-ViewSpace 0]
+Active View=14
+Count=16
+Documents=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15
+View 0=0
+View 1=1
+View 10=10
+View 11=11
+View 12=12
+View 13=13
+View 14=14
+View 15=15
+View 16=16
+View 2=2
+View 3=3
+View 4=4
+View 5=5
+View 6=6
+View 7=7
+View 8=8
+View 9=9
+
+[MainWindow0-ViewSpace 0 13]
+CursorColumn=5
+CursorLine=59
+ScrollLine=38
+
+[MainWindow0-ViewSpace 0 14]
+CursorColumn=19
+CursorLine=496
+ScrollLine=465
+
+[MainWindow0-ViewSpace 0 15]
+CursorColumn=28
+CursorLine=4
+
+[MainWindow0-ViewSpace 0 4]
+CursorColumn=35
+CursorLine=35
+ScrollLine=15
+
+[MainWindow0-ViewSpace 0 6]
+CursorColumn=0
+CursorLine=251
+ScrollLine=231
+
+[MainWindow0-ViewSpace 0 8]
+CursorColumn=44
+CursorLine=65
+ScrollLine=42
+
+[Open Documents]
+Count=16
+
+[Open MainWindows]
+Count=1
+
+[Plugin:kateprojectplugin:]
+projects=
+
+[Plugin:katesearchplugin:MainWindow:0]
+BinaryFiles=false
+CurrentExcludeFilter=0
+CurrentFilter=0
+ExcludeFilters=\\0
+ExpandSearchResults=false
+Filters=\\0
+FollowSymLink=false
+HiddenFiles=false
+MatchCase=false
+Place=0
+Recursive=true
+Replaces=- ,DP-2,DP-1,include "./,//,paru --needed --noconfirm -S ,yay --needed --noconfirm -S\s
+Search=build_catalog(),Timer,7,bisoft,Ubisoft,game-launcher,local/bin/game-launcher,~/.local/bin/game-launcher,yazi,nodejs,npm,librsvg,xdotool,openssl,file,wget,curl,base-devel,source ~/.bash/.bashrc,src='source ~/.bash/.bashrc,Mod+Alt+F12,DP-1,ReiEmi,Nano_Nano
+SearchAsYouTypeAllProjects=true
+SearchAsYouTypeCurrentFile=true
+SearchAsYouTypeFolder=true
+SearchAsYouTypeOpenFiles=true
+SearchAsYouTypeProject=true
+SearchDiskFiles=
+SearchDiskFiless=\\0
+SizeLimit=128
+UseRegExp=false
+
+[Recent Files]
+File1[$e]=$HOME/.config/umbriel/config.d/60-from-niri.toml
+File10[$e]=/run/user/1000/quickshell/by-id/kun1ld5ept/log.qslog
+File2[$e]=$HOME/.config/umbriel/config.d/70-binds.toml
+File3[$e]=$HOME/.config/rofi/themes/wehttamsnaps.rasi
+File4[$e]=$HOME/.config/rofi/themes/wehttamsnaps-games.rasi
+File5[$e]=$HOME/.config/rofi/assets/wehttamsnaps-games.rasi
+File6[$e]=/usr/bin/game-launcher
+File7[$e]=$HOME/.local/bin/game-launcher
+File8[$e]=$HOME/.config/quickshell/ws-games/shell.qml
+File9[$e]=$HOME/.config/wehttamsnaps/games.conf
+Name1[$e]=60-from-niri.toml
+Name10[$e]=log.qslog
+Name2[$e]=70-binds.toml
+Name3[$e]=wehttamsnaps.rasi
+Name4[$e]=wehttamsnaps-games.rasi
+Name5[$e]=wehttamsnaps-games.rasi
+Name6[$e]=game-launcher
+Name7[$e]=game-launcher
+Name8[$e]=shell.qml
+Name9[$e]=games.conf
